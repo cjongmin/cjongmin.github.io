@@ -191,24 +191,26 @@ export default function Talks() {
                 {/* Phone: 4:5 portrait card. sm+: 16:9 banner, height-capped so it never becomes a hero */}
                 <div className="relative w-full aspect-[4/5] max-h-[78vh] sm:aspect-video sm:max-h-[480px]">
 
-                  {/* Backdrop: the venue photo (or the paper figure until one exists), kept sharp */}
+                  {/* Backdrop: the venue photo (or the paper figure until one exists), kept sharp, with a
+                      progressive blur toward the text side made of blurred copies of it (see index.css) */}
                   {(t.cover ?? t.image) && (
-                    <img
-                      src={t.cover ?? t.image}
-                      srcSet={coverSrcSet(t.cover ?? t.image!)}
-                      sizes={COVER_SIZES}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      style={t.coverPosition ? { objectPosition: t.coverPosition } : undefined}
-                      className="absolute inset-0 w-full h-full object-cover
-                                 transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
+                    <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
+                      {['absolute inset-0 w-full h-full object-cover', 'talk-blur talk-blur-soft', 'talk-blur talk-blur-strong'].map((cls, k) => (
+                        <img
+                          key={k}
+                          src={t.cover ?? t.image}
+                          srcSet={coverSrcSet(t.cover ?? t.image!)}
+                          sizes={COVER_SIZES}
+                          alt=""
+                          aria-hidden={k > 0 || undefined}
+                          loading="lazy"
+                          decoding="async"
+                          style={t.coverPosition ? { objectPosition: t.coverPosition } : undefined}
+                          className={cls}
+                        />
+                      ))}
+                    </div>
                   )}
-
-                  {/* Progressive blur: fades in toward the text side (see index.css) */}
-                  <div className="talk-blur talk-blur-soft" />
-                  <div className="talk-blur talk-blur-strong" />
 
                   {/*
                     Light translucent darkening so white text reads over any photo.

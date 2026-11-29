@@ -69,8 +69,8 @@ export default function Navbar({ toggleTheme }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300
         ${scrolled
-          ? 'bg-white/88 dark:bg-black/88 backdrop-blur-2xl border-b border-black/[0.07] dark:border-white/[0.07]'
-          : 'bg-white/55 dark:bg-black/50 backdrop-blur-xl border-b border-black/[0.04] dark:border-white/[0.04]'
+          ? 'bg-white/88 dark:bg-black/88 backdrop-blur border-b border-black/[0.07] dark:border-white/[0.07]'
+          : 'bg-white/55 dark:bg-black/50 backdrop-blur border-b border-black/[0.04] dark:border-white/[0.04]'
         }`}
     >
       <div className="section-container h-full flex items-center justify-between">
@@ -119,7 +119,7 @@ export default function Navbar({ toggleTheme }: NavbarProps) {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden absolute top-16 left-0 right-0 bg-white/95 dark:bg-[#111]/95 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.07] py-2">
+        <div className="md:hidden absolute top-16 left-0 right-0 bg-white/95 dark:bg-[#111]/95 backdrop-blur border-b border-black/[0.06] dark:border-white/[0.07] py-2">
           {NAV_ITEMS.map(item => (
             <button
               key={item.id}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'framer-motion'
 import { X, Copy, Check } from 'lucide-react'
 
@@ -41,7 +42,9 @@ export default function BibtexModal({ bibtex, title, onClose }: BibtexModalProps
     }
   }
 
-  return (
+  // Rendered at the end of <body>: a card with a backdrop blur (.glass-card) becomes the frame of any
+  // position: fixed inside it, which shut the dialog into the card.
+  return createPortal(
     <AnimatePresence>
       <m.div
         initial={{ opacity: 0 }}
@@ -61,7 +64,7 @@ export default function BibtexModal({ bibtex, title, onClose }: BibtexModalProps
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-xl glass-card p-6 shadow-2xl"
+          className="relative w-full max-w-xl rounded-2xl border border-black/[0.06] dark:border-white/[0.1] bg-white dark:bg-[#1C1C1E] p-6 shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-start justify-between gap-4 mb-4">
@@ -91,7 +94,7 @@ export default function BibtexModal({ bibtex, title, onClose }: BibtexModalProps
                           bg-black/[0.03] dark:bg-white/[0.04]
                           border border-black/[0.06] dark:border-white/[0.08]
                           rounded-xl p-4 text-[#1D1D1F] dark:text-[#F5F5F7]
-                          whitespace-pre-wrap break-all">
+                          whitespace-pre-wrap [overflow-wrap:anywhere]">
             {bibtex.trim()}
           </pre>
 
@@ -114,6 +117,7 @@ export default function BibtexModal({ bibtex, title, onClose }: BibtexModalProps
           </button>
         </m.div>
       </m.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }

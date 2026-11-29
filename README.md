@@ -9,10 +9,10 @@ React 18 · Vite 5 · TypeScript · Tailwind CSS 3 · Framer Motion.
 |---|---|
 | Name, role lines, bio, links, optional status line | `src/data/profile.json` |
 | Recent news (below About Me); `**text**` = red emphasis | `src/data/news.json` |
-| Publications | `src/data/publications.json` |
+| Publications (within a year, a higher `order` comes first; `status: "Preprint"` until accepted) | `src/data/publications.json` |
 | Talks & presentations: card data (16:9 `cover` photo, series number `no`) | `src/data/talks.json` |
 | Talk post text | `src/content/talks/<id>.md` (see below) |
-| Co-author photos and links (author box) | `src/data/people.json`, photos in `public/people/` |
+| Co-authors' homepages (their names link there in Publications and the author box) and photos | `src/data/people.json` (keys spelled as in `publications.json`), photos in `public/people/` |
 | Education / Teaching | `src/data/education.json`, `src/data/teaching.json` |
 | iOS apps | `src/data/projects.json`, images in `public/projects/<id>/` |
 | CV (PDF) | `cv/cv.html`, then `./cv/build.sh` (see [cv/README.md](cv/README.md)) |

@@ -1,5 +1,42 @@
 [
   {
+    "id": "eco-evidence-centric-optimization-for-ro",
+    "title": "ECO: Evidence-Centric Optimization for Robust Reasoning under Joint Audio-Visual Corruption",
+    "authors": [
+      "Kyeongha Rho^1",
+      "Tae Wook Haam^1",
+      "Jongmin Choi",
+      "Kangwook Jang",
+      "Joon Son Chung"
+    ],
+    "venue": "Preprint",
+    "year": 2026,
+    "order": 3,
+    "status": "Preprint",
+    "links": {
+      "paper": "https://cjmin.me"
+    },
+    "image": "/publications/eco-evidence-centric-optimization-for-ro.webp"
+  },
+  {
+    "id": "groundspoof-manipulation-grounded-audio",
+    "title": "GroundSpoof: Manipulation-Grounded Audio Deepfake Detection with Verifiable Explanations",
+    "authors": [
+      "Jongmin Choi^1",
+      "Seongyu Kim^1",
+      "Doyeop Kwak",
+      "Joon Son Chung"
+    ],
+    "venue": "Preprint",
+    "year": 2026,
+    "order": 2,
+    "status": "Preprint",
+    "links": {
+      "paper": "https://cjmin.me"
+    },
+    "image": "/publications/groundspoof-manipulation-grounded-audio.webp"
+  },
+  {
     "id": "omnikvquant-kv-cache-quantization",
     "title": "OmniKVQuant: KV Cache Quantization for Omni-LLMs",
     "authors": [
@@ -31,7 +68,7 @@
     ],
     "venue": "EMNLP",
     "year": 2026,
-    "order": 2,
+    "order": 4,
     "links": {
       "paper": "https://arxiv.org/abs/2505.20873",
       "scholar": "https://scholar.google.com/scholar_lookup?arxiv_id=2505.20873",
@@ -59,7 +96,7 @@
     ],
     "venue": "ICASSP",
     "year": 2026,
-    "order": 3,
+    "order": 5,
     "links": {
       "paper": "https://arxiv.org/abs/2510.11330",
       "scholar": "https://scholar.google.com/scholar_lookup?arxiv_id=2510.11330",
@@ -82,7 +119,7 @@
     ],
     "venue": "ICASSP",
     "year": 2026,
-    "order": 4,
+    "order": 6,
     "links": {
       "paper": "https://arxiv.org/abs/2601.04658",
       "scholar": "https://scholar.google.com/scholar_lookup?arxiv_id=2601.04658",
@@ -102,7 +139,7 @@
     ],
     "venue": "NeurIPS",
     "year": 2026,
-    "order": 5,
+    "order": 7,
     "links": {
       "paper": "https://arxiv.org/abs/2605.13071",
       "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=sPvkgm8AAAAJ&citation_for_view=sPvkgm8AAAAJ:9yKSN-GCB0IC",

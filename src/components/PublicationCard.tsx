@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { ImageOff } from 'lucide-react'
 import { Publication } from '../data/publications'
 import { profile } from '../data/profile'
+import { people } from '../data/people'
 import PaperLinks from './PaperLinks'
 
 interface PublicationCardProps {
@@ -173,6 +174,13 @@ export default function PublicationCard({ pub, index }: PublicationCardProps) {
                       <strong className="font-semibold text-[#1D1D1F] dark:text-[#E8E8ED]">
                         {name}{equal && '*'}
                       </strong>
+                    ) : people[name]?.url ? (
+                      // a co-author with a homepage: a quiet link, underlined on hover
+                      <a href={people[name].url} target="_blank" rel="noopener noreferrer"
+                         className="text-inherit underline decoration-black/20 dark:decoration-white/25 underline-offset-[3px]
+                                    hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:decoration-current transition-colors">
+                        {name}{equal && '*'}
+                      </a>
                     ) : (
                       <span>
                         {name}{equal && '*'}

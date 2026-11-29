@@ -1,12 +1,12 @@
 import { useState, useMemo, useRef } from 'react'
 import { m, useInView } from 'framer-motion'
-import { publications } from '../data/publications'
+import { filterOf, publications } from '../data/publications'
 import PublicationCard from './PublicationCard'
 
-// Auto-generate filters (with paper counts) directly from the venue field
+// Auto-generate filters (with paper counts) from the venue field; every preprint falls under "Preprint"
 function buildFilters(pubs: typeof publications): { name: string; count: number }[] {
   const counts = new Map<string, number>()
-  for (const p of pubs) counts.set(p.venue, (counts.get(p.venue) ?? 0) + 1)
+  for (const p of pubs) counts.set(filterOf(p), (counts.get(filterOf(p)) ?? 0) + 1)
   const venues = [...counts.keys()].sort()
   return [{ name: 'All', count: pubs.length }, ...venues.map(v => ({ name: v, count: counts.get(v)! }))]
 }
@@ -21,7 +21,7 @@ export default function Publications() {
   const filtered = useMemo(() => {
     const pubs = activeFilter === 'All'
       ? publications
-      : publications.filter(p => p.venue === activeFilter)
+      : publications.filter(p => filterOf(p) === activeFilter)
 
     const byYear: Record<number, typeof publications> = {}
     for (const pub of pubs) {

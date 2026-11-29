@@ -63,6 +63,12 @@ const VENUE_CHIP = `${CHIP_BOX} px-3 text-[14px] font-bold tracking-[-0.01em]`
 const CAP_TRIM = '[text-box:trim-both_cap_alphabetic]'
 const CHIP = `${CHIP_BOX} px-2.5 text-[13px] font-semibold`
 
+// An author's name that links to their homepage: a quiet underline, below the descenders (g, j, y)
+// rather than through them.
+const NAME_LINK = `text-inherit underline decoration-black/20 dark:decoration-white/25 decoration-1
+                   [text-underline-position:under] underline-offset-[1px]
+                   hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:decoration-current transition-colors`
+
 // "Name^1" in the data marks equal contribution; shown as a trailing "*".
 function parseAuthor(raw: string): { name: string; equal: boolean } {
   const match = raw.match(/^(.+?)\^(.+)$/)
@@ -171,16 +177,20 @@ export default function PublicationCard({ pub, index }: PublicationCardProps) {
                 return (
                   <span key={i}>
                     {isMe ? (
+                      // my own name: bold, and a link to this site's home (the same tab)
                       <strong className="font-semibold text-[#1D1D1F] dark:text-[#E8E8ED]">
-                        {name}{equal && '*'}
+                        <a href={people[name]?.url ?? '/'} className={NAME_LINK}>{name}</a>{equal && '*'}
                       </strong>
                     ) : people[name]?.url ? (
-                      // a co-author with a homepage: a quiet link, underlined on hover
-                      <a href={people[name].url} target="_blank" rel="noopener noreferrer"
-                         className="text-inherit underline decoration-black/20 dark:decoration-white/25 underline-offset-[3px]
-                                    hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:decoration-current transition-colors">
-                        {name}{equal && '*'}
-                      </a>
+                      // a co-author with a homepage: a quiet link. The line sits below the descenders (g, j, y)
+                      // instead of through them, and the equal-contribution mark stays outside the link.
+                      <>
+                        <a href={people[name].url} target="_blank" rel="noopener noreferrer"
+                           className={NAME_LINK}>
+                          {name}
+                        </a>
+                        {equal && '*'}
+                      </>
                     ) : (
                       <span>
                         {name}{equal && '*'}

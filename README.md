@@ -99,11 +99,13 @@ The apps' support and privacy pages are plain HTML files, copied into the build 
 | `cjmin.me/app/pickcam/` | [public/app/pickcam/index.html](public/app/pickcam/index.html) |
 | `cjmin.me/app/nureumkkot/` | [public/app/nureumkkot/index.html](public/app/nureumkkot/index.html) |
 | `cjmin.me/app/ttakidaero/` | [public/app/ttakidaero/index.html](public/app/ttakidaero/index.html) |
+| `cjmin.me/app/hug_kaist/` | [public/app/hug_kaist/index.html](public/app/hug_kaist/index.html) (HUG KAIST, the club app; `?lang=ko#delete-ko` is the account deletion link given to Google Play) |
 
 Edit the file, then build and deploy as above. The first two started as copies of
 cjongmin.github.io/pickcam-site/ and cjongmin.github.io/nureumkkot-site/, which still answer
 until the App Store listings point here. Cloudflare's email obfuscation rewrites the `mailto:`
-links on the live pages; a small script turns them back in the browser.
+links on the live pages; a small script turns them back in the browser. The HUG KAIST page is wrapped in `<!--email_off-->` so its
+address stays plain text for store reviewers and readers without JavaScript.
 
 ## Gallery
 

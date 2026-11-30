@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUG KAIST — 지원 및 개인정보 처리방침</title>
+<style>
+  :root { --accent: #1A8FE3; --text: #1a2233; --muted: #5b6779; --bg: #f7f9fc; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo",
+         "Noto Sans KR", sans-serif;
+         color: var(--text); background: var(--bg); line-height: 1.7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 28px; font-weight: 800; color: var(--accent); }
+  header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 32px; }
+  .langs button { border: 1px solid #d6deea; background: #fff; border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; cursor: pointer; color: var(--muted); }
+  .langs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  section.lang { display: none; }
+  section.lang.on { display: block; }
+  .card { background: #fff; border: 1px solid #e4eaf2; border-radius: 16px;
+    padding: 28px; margin-bottom: 20px; }
+  h2 { font-size: 20px; margin-bottom: 12px; }
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  p, li, td, th { font-size: 14.5px; color: #33405a; }
+  p + p, p + ul, ul + p { margin-top: 8px; }
+  ul { padding-left: 20px; }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  .table { overflow-x: auto; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  th, td { border: 1px solid #e4eaf2; padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.55; }
+  th { background: #f3f6fb; font-weight: 600; }
+  .note { color: var(--muted); font-size: 13.5px; }
+  /* 휴대폰: 표를 업체별 카드로 쌓는다 (옆으로 밀지 않게) */
+  @media (max-width: 600px) {
+    table, tbody, tr, td { display: block; width: 100%; min-width: 0; }
+    tr.head { display: none; }
+    tr { border: 1px solid #e4eaf2; border-radius: 10px; padding: 8px 12px; }
+    tr + tr { margin-top: 10px; }
+    td { border: none; padding: 3px 0; }
+    td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .card { padding: 22px 18px; }
+  }
+  .date { color: var(--muted); font-size: 13px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<!--email_off-->
+<div class="wrap">
+  <header>
+    <h1>HUG KAIST</h1>
+    <p id="tagline">KAIST 버스킹 동아리 HUG의 부원 전용 앱</p>
+  </header>
+
+  <div class="langs">
+    <button data-l="ko">한국어</button>
+    <button data-l="en">English</button>
+  </div>
+
+  <!-- ================================ 한국어 ================================ -->
+  <section class="lang" id="ko" lang="ko">
+    <div class="card">
+      <h2>지원</h2>
+      <p>문의: <a href="mailto:support@cjmin.me">support@cjmin.me</a></p>
+      <p>앱 이용 문의, 버그 신고, 개인정보 관련 요청(열람·정정·삭제)을 보내 주세요.
+         가입 승인, 활동 학기 수정 같은 동아리 운영 문의는 동아리 임원진에게 해 주세요.</p>
+      <p>계정 삭제 방법은 <a href="#delete-ko">아래</a>에 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>개인정보 처리방침</h2>
+      <p>KAIST 버스킹 동아리 HUG(이하 "동아리")는 HUG KAIST 앱(이하 "앱")을 운영하며,
+         「개인정보 보호법」에 따라 이용자의 개인정보를 아래와 같이 처리합니다.
+         앱은 동아리 임원진이 승인한 부원만 이용할 수 있습니다.</p>
+
+      <h3>1. 처리하는 개인정보</h3>
+      <ul>
+        <li><b>가입할 때(필수)</b>: 이메일, 비밀번호, 이름</li>
+        <li><b>선택</b>: 활동 학기(가입 시기), 학번, 학과, 전화번호, 한 줄 소개, 인스타그램 아이디, 현재 소속, 프로필 사진</li>
+        <li><b>앱을 쓰면서 생기는 정보</b>:
+          <ul>
+            <li>작성한 공지·글·댓글, 공감, 투표</li>
+            <li>동아리방 예약, 일정, 물품 구매 요청</li>
+            <li>친목조 소속·활동 기록과 점수, 출석·회비 납부 기록(총무가 기록)</li>
+            <li>신고·차단 기록, 알림 설정, 동아리 직책·권한</li>
+          </ul>
+        </li>
+        <li><b>자동으로 생성·수집되는 정보</b>:
+          <ul>
+            <li>로그인 상태 정보, 최근 접속 시각</li>
+            <li>푸시 알림 토큰과 기기 종류(iOS·Android), 앱 언어</li>
+            <li>접속 IP 주소와 서버 요청 기록</li>
+          </ul>
+        </li>
+      </ul>
+      <p>비밀번호는 되돌릴 수 없는 방식(PBKDF2-SHA256)으로 변환해 저장합니다. 그래서 동아리를 포함해 누구도 원래 비밀번호를 알 수 없습니다.</p>
+      <p>위치, 주소록, 카메라, 마이크, 광고 식별자는 수집하지 않습니다. 광고와 분석·추적 도구도 쓰지 않습니다.
+         사진 보관함은 프로필 사진이나 시작 화면 사진을 올릴 때 이용자가 고른 사진만 사용합니다.</p>
+
+      <h3>2. 처리 목적</h3>
+      <ul>
+        <li>부원 확인과 가입 승인, 계정 관리, 비밀번호 재설정 시 본인 확인</li>
+        <li>공지·일정 전달과 푸시 알림</li>
+        <li>부원·졸업생 연락망과 커뮤니티 운영</li>
+        <li>동아리방 예약, 물품 구매 요청, 친목조 점수, 출석·회비 정산 등 동아리 운영</li>
+        <li>부적절한 게시물 신고 처리, 부정 이용 방지와 보안</li>
+      </ul>
+
+      <h3>3. 누가 볼 수 있는지</h3>
+      <ul>
+        <li>앱의 정보는 외부에 공개되지 않으며, 승인된 부원(현역·휴동·졸업생)만 볼 수 있습니다.</li>
+        <li>이름, 프로필 사진, 가입 시기, 학과, 소개, 소속은 부원에게 보입니다.
+            <ul>
+              <li>전화번호와 이메일은 본인이 정한 공개 범위(부원 전체 또는 임원진만)를 따릅니다.</li>
+              <li>학번은 임원진만 봅니다.</li>
+            </ul>
+        </li>
+        <li>공지는 작성자가 고른 대상에게만 보입니다.
+            <ul>
+              <li>공지를 읽었는지는 작성자와 임원진이 볼 수 있습니다.</li>
+              <li>실명 투표의 참여 명단은 그 공지를 볼 수 있는 부원이, 아직 투표하지 않은 사람은 작성자와 임원진이 볼 수 있습니다.</li>
+            </ul>
+        </li>
+        <li>출석·회비 기록은 본인과 총무·회장이 봅니다.</li>
+        <li>임원진은 부원 관리를 위해 가입 정보와 활동 학기를 볼 수 있으며, 임원진의 관리 작업은 기록으로 남습니다.</li>
+        <li>익명 게시판의 글과 댓글은 이름 없이 보입니다. 다른 글과 마찬가지로 작성자 계정과 함께 저장되며,
+            신고 처리 등 운영에 필요한 경우 앱 관리 담당자가 확인할 수 있습니다.</li>
+      </ul>
+
+      <h3>4. 보유 기간</h3>
+      <ul>
+        <li><b>계정 정보</b>: 계정을 삭제할 때까지 보관합니다. 졸업한 뒤에도 졸업생 연락망에 남을 수 있도록, 본인이 삭제하기 전까지 보관합니다.</li>
+        <li><b>계정을 삭제하면 바로 지워지는 정보</b>:
+            <ul>
+              <li>계정·프로필·프로필 사진, 로그인 상태, 푸시 알림 토큰</li>
+              <li>활동 학기, 학기·친목조 소속</li>
+              <li>공감·투표·공지 읽음 기록, 친목 활동 참여 기록, 출석 기록, 동아리방 예약</li>
+              <li>알림, 차단 목록, 알림 설정</li>
+            </ul>
+        </li>
+        <li><b>계정을 삭제해도 남는 정보</b>:
+            <ul>
+              <li>작성한 공지·글·댓글, 등록한 일정, 물품 구매 요청, 신고 내용은 동아리 기록을 위해 남습니다.</li>
+              <li>남는 기록의 작성자는 "삭제된 계정"으로 표시됩니다.</li>
+              <li>함께 지우고 싶다면 계정을 삭제하기 전에 직접 지우거나 문의해 주세요.</li>
+            </ul>
+        </li>
+        <li><b>관리 작업 기록</b>: 임원진의 관리 작업 기록에는 작업한 사람과 대상의 이름이 남을 수 있습니다. 동아리 운영 기록으로 보관하며, 삭제를 원하면 문의해 주세요.</li>
+        <li><b>정해진 기간 뒤 지워지는 정보</b>:
+            <ul>
+              <li>알림함: 60일 뒤 자동 삭제</li>
+              <li>비밀번호 재설정 코드: 10분 동안만 유효</li>
+              <li>로그인·가입·비밀번호 찾기 시도 기록(IP 주소, 이메일): 24시간 안에 삭제</li>
+              <li>로그인 상태: 로그아웃하면 삭제, 최대 1년</li>
+              <li>서버 요청 기록: Cloudflare 정책에 따라 며칠 동안만 보관</li>
+            </ul>
+        </li>
+        <li><b>백업</b>: 서비스 점검·업데이트 전에 데이터베이스 백업을 만들 수 있습니다. 백업은 복구에만 쓰며, 접근이 제한된 곳에 보관하다가 90일 안에 삭제합니다.</li>
+        <li>법령에 따라 보관해야 하는 정보는 그 기간 동안 보관합니다.</li>
+      </ul>
+
+      <h3>5. 제3자 제공</h3>
+      <p>개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 요구되는 경우는 예외입니다.</p>
+
+      <h3>6. 처리 위탁과 국외 이전</h3>
+      <p>앱 운영을 위해 아래 업체에 개인정보 처리를 맡기며, 이 과정에서 개인정보가 국외로 이전됩니다.
+         앱을 이용할 때(데이터 저장, 알림·메일 발송 시) 암호화된 통신(HTTPS)으로 전송됩니다.</p>
+      <div class="table"><table>
+        <tr class="head"><th>받는 자 (국가)</th><th>이전 항목</th><th>목적</th><th>보유 기간</th></tr>
+        <tr><td data-label="받는 자 (국가)">Cloudflare, Inc. (미국, 데이터베이스는 아시아·태평양 지역)</td><td data-label="이전 항목">앱의 모든 데이터</td><td data-label="목적">서버와 데이터베이스 운영</td><td data-label="보유 기간">위 4번의 보유 기간</td></tr>
+        <tr><td data-label="받는 자 (국가)">650 Industries, Inc. — Expo (미국)</td><td data-label="이전 항목">푸시 알림 토큰, 알림 내용(글 제목, 댓글 일부, 작성자 이름 등)</td><td data-label="목적">푸시 알림 발송</td><td data-label="보유 기간">발송 처리 후 Expo 정책에 따름</td></tr>
+        <tr><td data-label="받는 자 (국가)">Apple Inc. (미국), Google LLC — Firebase Cloud Messaging (미국)</td><td data-label="이전 항목">푸시 알림 토큰, 알림 내용</td><td data-label="목적">휴대폰으로 알림 전달</td><td data-label="보유 기간">각 회사 정책에 따름</td></tr>
+        <tr><td data-label="받는 자 (국가)">Resend, Inc. (미국, 발송 서버는 일본)</td><td data-label="이전 항목">이메일 주소, 인증 코드</td><td data-label="목적">비밀번호 재설정 메일 발송</td><td data-label="보유 기간">Resend 정책에 따름</td></tr>
+      </table></div>
+      <p>국외 이전을 원하지 않으면 앱 이용을 중단하고 계정을 삭제할 수 있습니다. 다만 그러면 앱을 이용할 수 없습니다.</p>
+      <p>알림만 원하지 않으면 알림 권한을 허용하지 않으면 됩니다. 이 경우 알림 토큰이 등록되지 않아 알림 내용이 전송되지 않습니다.
+         이미 허용했다면, 로그아웃하면 이 기기의 알림 토큰이 삭제됩니다.</p>
+
+      <h3>7. 이용자의 권리와 행사 방법</h3>
+      <ul>
+        <li><b>열람·정정</b>: 앱의 더보기 › 내 정보 수정에서 언제든 할 수 있습니다.
+            승인된 뒤의 활동 학기는 회비 계산에 쓰이므로 임원진이 고칩니다.</li>
+        <li><b>삭제</b>: 앱의 더보기 › 계정 삭제에서 언제든 할 수 있습니다.</li>
+        <li><b>처리 정지·동의 철회</b>: 앱을 쓸 수 없는 경우에도 가입한 이메일로 <a href="mailto:support@cjmin.me">support@cjmin.me</a>에 요청하면 됩니다.
+            본인 확인 후 지체 없이(늦어도 10일 안에) 처리합니다.</li>
+        <li>법정대리인이나 위임받은 사람을 통해서도 요청할 수 있습니다.</li>
+      </ul>
+
+      <h3>8. 파기 방법</h3>
+      <p>보유 기간이 끝나거나 삭제를 요청받으면 지체 없이 데이터베이스에서 지웁니다. 지운 정보는 복구할 수 없습니다.
+         백업 파일은 위 4번의 기간이 지나면 삭제합니다.</p>
+
+      <h3>9. 안전성 확보 조치</h3>
+      <ul>
+        <li>모든 통신 암호화(HTTPS)</li>
+        <li>비밀번호는 단방향 암호화, 로그인 토큰은 해시로 저장</li>
+        <li>휴대폰에서는 로그인 정보를 기기의 보안 저장소에 보관</li>
+        <li>승인된 부원만 접근하고, 기능마다 권한을 나눠 통제(임원진·총무 등)</li>
+        <li>관리 작업 기록 보관</li>
+        <li>로그인·가입·비밀번호 찾기 시도 횟수 제한</li>
+        <li>비밀번호를 바꾸면 다른 기기는 로그아웃</li>
+        <li>서버 관리 권한은 소수 담당자로 제한</li>
+      </ul>
+
+      <h3>10. 기기에 저장하는 정보</h3>
+      <p>앱은 쿠키나 광고·분석 도구를 쓰지 않습니다. 대신 휴대폰에 다음 정보를 저장하며, 앱을 삭제하면 함께 지워집니다.</p>
+      <ul>
+        <li>로그인 정보(보안 저장소)</li>
+        <li>언어 설정, 최근 검색어</li>
+        <li>시작 화면 사진</li>
+      </ul>
+
+      <h3>11. 아동</h3>
+      <p>앱은 KAIST 동아리 부원을 위한 것으로, 만 14세 미만 아동은 가입할 수 없습니다.</p>
+
+      <h3>12. 개인정보 보호책임자</h3>
+      <p>HUG 앱 담당(동아리 HUG 임원진) · <a href="mailto:support@cjmin.me">support@cjmin.me</a></p>
+
+      <h3>13. 권익 침해 구제</h3>
+      <p>개인정보 침해에 대한 상담이나 신고는 아래 기관에 할 수 있습니다.</p>
+      <ul>
+        <li>개인정보분쟁조정위원회: (국번 없이) 1833-6972, <a href="https://www.kopico.go.kr">www.kopico.go.kr</a></li>
+        <li>개인정보침해신고센터: (국번 없이) 118, <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a></li>
+        <li>대검찰청: (국번 없이) 1301, <a href="https://www.spo.go.kr">www.spo.go.kr</a></li>
+        <li>경찰청: (국번 없이) 182, <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a></li>
+      </ul>
+
+      <h3>14. 방침 변경</h3>
+      <p>이 방침이 바뀌면 앱 공지나 이 페이지로 알립니다.</p>
+      <p class="date">시행일: 2026년 11월 30일</p>
+    </div>
+
+    <div class="card" id="delete-ko">
+      <h2>계정 삭제</h2>
+      <ul>
+        <li><b>앱에서</b>: 더보기 › 계정 삭제 → 비밀번호를 입력하면 바로 삭제됩니다.</li>
+        <li><b>앱을 쓸 수 없을 때</b>: 가입한 이메일로 <a href="mailto:support@cjmin.me?subject=HUG%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">support@cjmin.me</a>에
+            "HUG 계정 삭제 요청"을 보내 주세요. 본인 확인 후 10일 안에 삭제합니다.</li>
+      </ul>
+      <p>지워지는 정보와 남는 정보는 위 4번에 있습니다.
+         동아리의 마지막 임원진 계정은 다른 임원진을 지정한 뒤에 삭제할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================================ English ================================ -->
+  <section class="lang" id="en" lang="en">
+    <div class="card">
+      <h2>Support</h2>
+      <p>Contact: <a href="mailto:support@cjmin.me">support@cjmin.me</a></p>
+      <p>Send questions about the app, bug reports, and privacy requests (access, correction, deletion).
+         Club matters such as membership approval or your active semesters are handled by HUG's officers.</p>
+      <p>How to delete your account is described <a href="#delete-en">below</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Privacy Policy</h2>
+      <p>HUG, the busking club of KAIST ("the club"), operates the HUG KAIST app ("the app") and processes personal information
+         as described below, in accordance with the Personal Information Protection Act of Korea.
+         Only club members approved by the officers can use the app.</p>
+
+      <h3>1. Information we process</h3>
+      <ul>
+        <li><b>At sign-up (required)</b>: email, password, name</li>
+        <li><b>Optional</b>: active semesters (join term), student ID, department, phone number, short bio, Instagram handle, current affiliation, profile photo</li>
+        <li><b>Created as you use the app</b>:
+          <ul>
+            <li>Notices, posts, comments, reactions and votes you make</li>
+            <li>Club room reservations, events, purchase requests</li>
+            <li>Team membership, team activity records and scores, attendance and dues records (entered by the treasurer)</li>
+            <li>Reports and blocks, notification settings, club position and permissions</li>
+          </ul>
+        </li>
+        <li><b>Generated or collected automatically</b>:
+          <ul>
+            <li>Sign-in session data and last active time</li>
+            <li>Push notification token, device type (iOS or Android) and app language</li>
+            <li>IP address and server request logs</li>
+          </ul>
+        </li>
+      </ul>
+      <p>Passwords are stored only as an irreversible hash (PBKDF2-SHA256). No one, including the club, can see your original password.</p>
+      <p>We do not collect location, contacts, camera, microphone, or advertising identifiers, and we use no advertising, analytics or tracking tools.
+         The photo library is used only for the photo you pick when uploading a profile or launch-screen photo.</p>
+
+      <h3>2. Purposes</h3>
+      <ul>
+        <li>Verifying members, approving sign-ups, managing accounts, and verifying identity when you reset your password</li>
+        <li>Delivering notices, events and push notifications</li>
+        <li>Running the member and alumni directory and the community</li>
+        <li>Club operations such as room reservations, purchase requests, team scores, attendance and dues</li>
+        <li>Handling reports of inappropriate content, and preventing abuse</li>
+      </ul>
+
+      <h3>3. Who can see what</h3>
+      <ul>
+        <li>Nothing in the app is public. Only approved members (current, on-leave and alumni) can see it.</li>
+        <li>Your name, profile photo, join term, department, bio and affiliation are visible to members.
+            <ul>
+              <li>Your phone number and email follow the visibility you choose (all members, or officers only).</li>
+              <li>Your student ID is visible to officers only.</li>
+            </ul>
+        </li>
+        <li>Notices are shown only to the audience the author chooses.
+            <ul>
+              <li>The author and officers can see who has read a notice.</li>
+              <li>In named (non-anonymous) polls, anyone who can see the notice can see who voted, and the author and officers can see who hasn't voted yet.</li>
+            </ul>
+        </li>
+        <li>Attendance and dues records are visible to you and to the treasurer and president.</li>
+        <li>Officers can see sign-up details and active semesters to manage members. Their administrative actions are logged.</li>
+        <li>Posts and comments on the anonymous board appear without names. Like other posts, they are stored with the author's account,
+            and the app administrator may check it when necessary for moderation, such as handling a report.</li>
+      </ul>
+
+      <h3>4. Retention</h3>
+      <ul>
+        <li><b>Account information</b>: kept until you delete your account, so that you can stay in the alumni directory after graduating.</li>
+        <li><b>Deleted immediately when you delete your account</b>:
+            <ul>
+              <li>Your account, profile and profile photo; sessions; push tokens</li>
+              <li>Your active semesters, and your semester and team memberships</li>
+              <li>Your reactions, votes, read receipts, team activity participation, attendance marks and room reservations</li>
+              <li>Your notifications, block list and notification settings</li>
+            </ul>
+        </li>
+        <li><b>Kept after you delete your account</b>:
+            <ul>
+              <li>Notices, posts, comments, events, purchase requests and report contents you created stay as part of the club's records.</li>
+              <li>These records show the author as "Deleted account".</li>
+              <li>If you want them removed, delete them before deleting your account, or contact us.</li>
+            </ul>
+        </li>
+        <li><b>Administrative logs</b>: officers' action logs may contain the names of the officer and the member involved. They are kept as club records; contact us to request deletion.</li>
+        <li><b>Deleted after a fixed period</b>:
+            <ul>
+              <li>Notification inbox: deleted automatically after 60 days</li>
+              <li>Password reset codes: valid for 10 minutes</li>
+              <li>Sign-in, sign-up and password-reset attempt records (IP address, email): deleted within 24 hours</li>
+              <li>Sign-in sessions: deleted when you sign out, and expire after 1 year at most</li>
+              <li>Server request logs: kept only for a few days, under Cloudflare's policy</li>
+            </ul>
+        </li>
+        <li><b>Backups</b>: we may back up the database before maintenance or updates. Backups are used only for recovery, kept in a restricted location, and deleted within 90 days.</li>
+        <li>Information that the law requires us to keep is kept for the required period.</li>
+      </ul>
+
+      <h3>5. Sharing with third parties</h3>
+      <p>We do not share your personal information with third parties, except where required by law.</p>
+
+      <h3>6. Service providers and international transfer</h3>
+      <p>To run the app, we rely on the providers below. Your information is transferred to them outside Korea over encrypted connections (HTTPS)
+         when data is stored and when notifications or emails are sent.</p>
+      <div class="table"><table>
+        <tr class="head"><th>Recipient (country)</th><th>Data</th><th>Purpose</th><th>Retention</th></tr>
+        <tr><td data-label="Recipient (country)">Cloudflare, Inc. (USA; database in the Asia-Pacific region)</td><td data-label="Data">All app data</td><td data-label="Purpose">Hosting the server and database</td><td data-label="Retention">As in section 4</td></tr>
+        <tr><td data-label="Recipient (country)">650 Industries, Inc. — Expo (USA)</td><td data-label="Data">Push token, notification content (post title, part of a comment, author name, etc.)</td><td data-label="Purpose">Sending push notifications</td><td data-label="Retention">Per Expo's policy after delivery</td></tr>
+        <tr><td data-label="Recipient (country)">Apple Inc. (USA), Google LLC — Firebase Cloud Messaging (USA)</td><td data-label="Data">Push token, notification content</td><td data-label="Purpose">Delivering notifications to your phone</td><td data-label="Retention">Per each company's policy</td></tr>
+        <tr><td data-label="Recipient (country)">Resend, Inc. (USA; sending servers in Japan)</td><td data-label="Data">Email address, verification code</td><td data-label="Purpose">Sending password reset emails</td><td data-label="Retention">Per Resend's policy</td></tr>
+      </table></div>
+      <p>If you do not want your information transferred, you can stop using the app and delete your account. You will then no longer be able to use the app.</p>
+      <p>If you only want to stop notifications, don't allow notification permission: no push token is registered, so no notification content is sent.
+         If you already allowed it, signing out removes that device's push token.</p>
+
+      <h3>7. Your rights</h3>
+      <ul>
+        <li><b>Access and correction</b>: anytime in More › Edit profile.
+            After approval, your active semesters are used to calculate dues, so officers update them.</li>
+        <li><b>Deletion</b>: anytime in More › Delete account.</li>
+        <li><b>Suspension of processing or withdrawal of consent</b>: if you cannot use the app, email <a href="mailto:support@cjmin.me">support@cjmin.me</a> from the address you signed up with.
+            We will verify your identity and act without delay, within 10 days at the latest.</li>
+        <li>A legal representative or a person you authorize may also make these requests.</li>
+      </ul>
+
+      <h3>8. How we delete data</h3>
+      <p>When the retention period ends or you ask us to delete your data, we delete it from the database without delay, and it cannot be recovered.
+         Backup files are deleted after the period in section 4.</p>
+
+      <h3>9. Security measures</h3>
+      <ul>
+        <li>All traffic is encrypted (HTTPS).</li>
+        <li>Passwords are stored as one-way hashes, and session tokens as hashes.</li>
+        <li>On your phone, sign-in data is kept in the device's secure storage.</li>
+        <li>Only approved members have access, and each feature is restricted by role (officers, treasurer, etc.).</li>
+        <li>Administrative actions are logged.</li>
+        <li>Sign-in, sign-up and password-reset attempts are rate-limited.</li>
+        <li>Changing your password signs out your other devices.</li>
+        <li>Server administration is limited to a small number of people.</li>
+      </ul>
+
+      <h3>10. Data stored on your device</h3>
+      <p>The app uses no cookies and no advertising or analytics tools. It stores the following on your phone, and they are removed when you delete the app:</p>
+      <ul>
+        <li>Sign-in data (in secure storage)</li>
+        <li>Language setting and recent searches</li>
+        <li>The launch-screen photo</li>
+      </ul>
+
+      <h3>11. Children</h3>
+      <p>The app is for members of a KAIST club, and children under 14 cannot sign up.</p>
+
+      <h3>12. Privacy officer</h3>
+      <p>HUG app administrator (HUG officers) · <a href="mailto:support@cjmin.me">support@cjmin.me</a></p>
+
+      <h3>13. Remedies (Korea)</h3>
+      <p>For counseling or reports about privacy violations, you can contact:</p>
+      <ul>
+        <li>Personal Information Dispute Mediation Committee: 1833-6972, <a href="https://www.kopico.go.kr">www.kopico.go.kr</a></li>
+        <li>Personal Information Infringement Report Center (KISA): 118, <a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a></li>
+        <li>Supreme Prosecutors' Office: 1301, <a href="https://www.spo.go.kr">www.spo.go.kr</a></li>
+        <li>Korean National Police Agency: 182, <a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a></li>
+      </ul>
+
+      <h3>14. Changes</h3>
+      <p>If this policy changes, we will let you know through an in-app notice or on this page.
+         If the English and Korean versions differ, the Korean version prevails.</p>
+      <p class="date">Effective date: November 30, 2026</p>
+    </div>
+
+    <div class="card" id="delete-en">
+      <h2>Delete your account</h2>
+      <ul>
+        <li><b>In the app</b>: More › Delete account, then enter your password. Deletion is immediate.</li>
+        <li><b>If you can't use the app</b>: email <a href="mailto:support@cjmin.me?subject=HUG%20account%20deletion%20request">support@cjmin.me</a>
+            from the address you signed up with, with the subject "HUG account deletion request". We will verify it and delete the account within 10 days.</li>
+      </ul>
+      <p>Section 4 above lists what is deleted and what is kept.
+         The club's last remaining officer account can be deleted after another officer is appointed.</p>
+    </div>
+  </section>
+</div>
+<!--/email_off-->
+
+<script>
+  // 2개 언어 (앱과 같은 목록). 우선순위: 유효한 ?lang= → 유효한 저장값 → 브라우저 언어 → 영어
+  const LANGS = ['ko', 'en'];
+  const TITLES = { ko: 'HUG KAIST — 지원 및 개인정보 처리방침', en: 'HUG KAIST — Support & Privacy Policy' };
+  const TAGLINES = { ko: 'KAIST 버스킹 동아리 HUG의 부원 전용 앱', en: "The members-only app of HUG, KAIST's busking club" };
+  const resolve = tag => {
+    if (!tag) return null;
+    const base = String(tag).replace(/_/g, '-').toLowerCase().split('-')[0];
+    return LANGS.includes(base) ? base : null;
+  };
+  const pick = l => {
+    document.querySelectorAll('section.lang').forEach(s => s.classList.toggle('on', s.id === l));
+    document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    document.documentElement.lang = l;
+    document.title = TITLES[l];
+    document.getElementById('tagline').textContent = TAGLINES[l];
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  document.querySelectorAll('.langs button').forEach(b => b.onclick = () => pick(b.dataset.l));
+  let fromUrl = null, saved = null;
+  try { fromUrl = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  // #delete-ko / #delete-en 으로 들어오면 그 언어 (Google Play 계정 삭제 안내 링크)
+  const fromHash = (location.hash.match(/-(ko|en)$/) || [])[1];
+  const browser = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])
+    .map(resolve).find(Boolean);
+  pick([fromUrl, fromHash, saved].map(resolve).find(Boolean) || browser || 'en');
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+</script>
+</body>
+</html>

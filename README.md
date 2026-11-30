@@ -14,7 +14,7 @@ React 18 · Vite 5 · TypeScript · Tailwind CSS 3 · Framer Motion.
 | Talk post text | `src/content/talks/<id>.md` (see below) |
 | Co-authors' homepages (their names link there in Publications and the author box) and photos | `src/data/people.json` (keys spelled as in `publications.json`), photos in `public/people/` |
 | Education / Teaching | `src/data/education.json`, `src/data/teaching.json` |
-| iOS apps | `src/data/projects.json`, images in `public/projects/<id>/` |
+| Apps (iOS, Android): what they do, a few features, store links | `src/data/projects.json`, images in `public/projects/<id>/` |
 | CV (PDF) | `cv/cv.html`, then `./cv/build.sh` (see [cv/README.md](cv/README.md)) |
 
 This repository is public, so everything committed here can be read, including
@@ -92,7 +92,7 @@ is a separate chunk that loads only when a post is opened.
 
 ## App pages
 
-The iOS apps' support and privacy pages are plain HTML files, copied into the build as they are:
+The apps' support and privacy pages are plain HTML files, copied into the build as they are:
 
 | Address | File |
 |---|---|
@@ -136,7 +136,7 @@ address that moved for good. Add a poster link when its PDF goes into `public/pu
   The root font size is 90% on laptops and desktops (from 1024px wide) and grows again on very
   wide screens ([src/index.css](src/index.css)), so the whole page scales with it, up to 1.5× on a
   4K monitor at 100% zoom.
-- `public/app-ads.txt` is the AdMob publisher record for the iOS apps and must stay at the site root.
+- `public/app-ads.txt` is the AdMob publisher record for the apps and must stay at the site root.
 - Images are WebP, sized to how large they are drawn. Inter loads without blocking the first
   paint, and animations use framer-motion's `LazyMotion` with `m.*` components (a plain
   `motion.*` component throws under `strict`). Lighthouse: 99 / 100 / 100 / 100 on mobile.

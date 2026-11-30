@@ -3,7 +3,7 @@
     "id": "ttakidaero",
     "name": "FrameGuide · 딱이대로",
     "tagline": "Retake a photo you love in the same framing",
-    "description": "FrameGuide (딱이대로, roughly “exactly like this”) is a camera for recreating a photo you love: the same place, the same framing. Pick a photo or a social-media screenshot, and the app overlays it on the live camera and tells you which way to move or zoom, one instruction at a time. When the framing matches, the frame turns green and Auto takes the shot, so you can hand your phone to someone else and still get the picture you had in mind.\n\nPhoto analysis and editing run on your device, with no app account, developer-operated server, or ads. Try every feature free for seven days, with no automatic charge when the trial ends. Afterward, shooting and editing require a monthly or yearly subscription or a one-time lifetime purchase through the App Store. The reference photo library and settings remain available without a purchase. Screenshots are cropped to the photo automatically: the app finds the image inside any feed layout from its background and margins rather than from hard-coded app coordinates. In the camera, a hybrid matcher combines XFeat learned local features (converted to a 1.3 MB Core ML model, Apache-2.0) with FAST/BRIEF correspondences and keeps only geometrically consistent matches with RANSAC, while people in the reference and text overlaid on screenshots are masked out with Vision so the place, not the crowd, is matched. On 48 synthetic hard cases (filters, recompression, lighting and viewpoint changes), the hybrid matcher locked onto all 48 with no false locks, against 44 for FAST/BRIEF alone. Analysis runs up to eight times a second and steps down with the device's thermal state.\n\nGuidance only speaks as firmly as the evidence allows: an uncertain match gets softer wording, a confident one an arrow, and a size difference is never turned into “walk closer” without lens information. A one-step parallax test separates walking from zooming using per-frame camera intrinsics from AVFoundation, and with one person in the shot the app compares the relative size of the person and the background to suggest stepping back and zooming in, or moving closer and zooming out. The level takes the horizon detected in the reference as its target. Blink Guard compares each face's eye openness with that person's own baseline, waits for open eyes, and retakes the shot if someone still blinked.\n\nAfter the shot, Match the Look brings the colors closer to the reference, using Vision person segmentation so people and scenery are compared separately, and saves the edit into the original in Photos, where it can be reverted. A share extension adds references straight from Photos or social apps, photos that fail to save stay in the app until they reach Photos, and the layout adapts to iPhone, iPad, and the folded and unfolded iPhone Duo. Localized in eight languages.",
+    "description": "FrameGuide (딱이대로, roughly “exactly like this”) is a camera for recreating a photo you love: the same place, the same framing. Pick a photo or a social-media screenshot, and the app overlays it on the live camera and tells you which way to move or zoom, one instruction at a time. When the framing matches, the frame turns green and Auto takes the shot, so you can hand your phone to someone else and still get the picture you had in mind.\n\nPhotos are analyzed and edited on your device, with no account, server, or ads. Every feature is free to try for seven days, with no automatic charge when the trial ends.",
     "icon": "/projects/ttakidaero/icon.webp",
     "accentColor": "#30435B",
     "screenshots": [
@@ -14,47 +14,23 @@
       "/projects/ttakidaero/screenshot-5.webp",
       "/projects/ttakidaero/screenshot-6.webp"
     ],
-    "platforms": ["iOS", "iPadOS"],
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "Android"
+    ],
     "status": "App Store",
     "year": 2026,
     "features": [
       "Pick a photo or a social-media screenshot; the photo inside the screenshot is found automatically",
-      "See the reference over the live camera as an overlay, outline, or split view",
-      "One instruction at a time to move, tilt, or zoom, with a green frame when the framing matches",
-      "Auto shutter fires on a match, so you can hand the phone to someone else",
-      "Blink Guard waits for open eyes and retakes a shot when someone blinked",
-      "Walk-or-zoom analysis from a single step, and person-versus-background perspective guidance",
-      "Match the Look brings the colors closer to the reference, saved as a revertible edit in Photos",
-      "Nine output ratios, a level that follows the reference's horizon, and AE/AF lock",
-      "Share extension to add references from Photos or social apps",
-      "Native on iPhone, iPad, and iPhone Duo, localized in eight languages"
-    ],
-    "techStack": [
-      "Swift 6",
-      "SwiftUI",
-      "Swift Concurrency",
-      "Observation",
-      "XcodeGen",
-      "XCTest",
-      "PyTorch + coremltools (model conversion)"
-    ],
-    "apis": [
-      "AVFoundation",
-      "Vision",
-      "Core ML",
-      "Accelerate",
-      "Core Image",
-      "Core Motion",
-      "Core Location",
-      "PhotoKit",
-      "PhotosUI",
-      "TipKit",
-      "MetricKit",
-      "App Groups",
-      "Share Extension"
+      "See the reference over the live camera, with one instruction at a time to move, tilt, or zoom",
+      "A green frame when the framing matches, and Auto takes the shot",
+      "Blink Guard waits for open eyes and retakes the shot if someone blinked",
+      "Match the Look brings the colors closer to the reference"
     ],
     "links": {
       "appStore": "https://apps.apple.com/app/id6828974681",
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.jongminchoi.reframe",
       "website": "https://cjmin.me/app/ttakidaero/"
     }
   },
@@ -62,7 +38,7 @@
     "id": "nureumkkot",
     "name": "Nureum · 누름꽃",
     "tagline": "Press flowers, keep moments",
-    "description": "Nureum (누름꽃, meaning “pressed flower”) is a quiet, offline-first iOS app that turns flowers found in everyday life into digital pressed-flower keepsakes.\n\nPhotograph a flower in the camera tab—or choose one from Photos—and Nureum gently separates it from its surroundings. You can refine the cutout, adjust its pressed texture, fading, warmth, grain, and edges, then preserve it in My Flower Collection with the date, location, notes, and tags attached to the moment.\n\nThe collection can be searched and revisited by flower, season, date, or place. A fully localized Guide introduces 355 flowers across eight languages, including their blooming seasons, habitats, characteristics, and traditional flower meanings.\n\nIn the decoration tab, saved flowers become creative materials. Arrange them over photographs, move, resize, and rotate them like stickers, then finish the composition with frames, handwriting, and other decorative elements before saving or sharing it.\n\nNureum also keeps its social layer intentionally small. Pair with one Flower Friend and send a single flower to their private flower inbox through CloudKit. A home-screen widget brings flowers from your collection back into view, while the share extension lets you preserve photographs directly from the Photos app.\n\nThere is no separate account to create, no advertising, and no subscription.\n\nNureum is built for iOS 17 and later with SwiftUI and SwiftData. Its core collection and image-editing experience works offline and processes photographs directly on the device. VNGenerateForegroundInstanceMaskRequest performs foreground segmentation, while Core Image renders the pressed-flower treatment. SwiftData manages structured metadata, and original photographs and derived assets are stored separately in a file-backed media store to preserve image quality and keep the database lightweight.\n\nCloudKit powers the one-to-one Flower Friend connection and flower delivery. WidgetKit, App Groups, and the share extension allow saved flowers and incoming photographs to move naturally between the app, the home screen, and Photos.",
+    "description": "Nureum (누름꽃, meaning “pressed flower”) turns flowers found in everyday life into digital pressed-flower keepsakes. Photograph a flower, or choose one from Photos, and Nureum gently separates it from its surroundings; adjust its pressed texture, then keep it in your collection with the date, place, and notes of the moment.\n\nSaved flowers become materials for decorating photos, and you can send one to a single Flower Friend. There is no account to create, no advertising, and no subscription.",
     "icon": "/projects/nureumkkot/icon.webp",
     "accentColor": "#848859",
     "screenshots": [
@@ -73,44 +49,18 @@
       "/projects/nureumkkot/screenshot-5.webp",
       "/projects/nureumkkot/screenshot-6.webp"
     ],
-    "platforms": ["iOS", "iPadOS"],
+    "platforms": [
+      "iOS",
+      "iPadOS"
+    ],
     "status": "App Store",
     "year": 2026,
     "features": [
-      "Photograph a flower or import one directly from Photos",
-      "Create an on-device foreground cutout with Apple Vision",
-      "Fine-tune the cutout and pressed-flower treatment non-destructively",
-      "Preserve each flower with its date, location, notes, and tags",
-      "Search and revisit flowers by season, date, name, or place",
-      "Explore a fully localized Guide containing 355 flowers in eight languages",
-      "Arrange saved flowers into cards and photographs with frames and decorative elements",
-      "Pair with one Flower Friend and send a flower to their private inbox",
-      "Revisit flowers through a home-screen widget",
-      "Import photographs using the system share extension"
-    ],
-    "techStack": [
-      "Swift",
-      "SwiftUI",
-      "SwiftData",
-      "Swift Concurrency",
-      "Observation",
-      "XcodeGen"
-    ],
-    "apis": [
-      "Vision",
-      "Core Image",
-      "Core Graphics",
-      "ImageIO",
-      "CloudKit",
-      "WidgetKit",
-      "PhotosUI",
-      "PencilKit",
-      "AVFoundation",
-      "MapKit",
-      "Core Location",
-      "UserNotifications",
-      "App Groups",
-      "Uniform Type Identifiers"
+      "Photograph a flower or pick one from Photos, and cut it out on the device",
+      "Adjust its pressed texture, then keep it with its date, place, notes, and tags",
+      "A guide to 355 flowers in eight languages",
+      "Decorate photos with saved flowers, frames, and handwriting",
+      "Send a flower to one Flower Friend, and see your flowers again in a home-screen widget"
     ],
     "links": {
       "appStore": "https://apps.apple.com/en/app/nureum/id6791278314"
@@ -120,7 +70,7 @@
     "id": "pickcam",
     "name": "PickCam",
     "tagline": "Auto-reframe any group video around one person",
-    "description": "Group dance videos, concerts, school recitals — the moment you actually want is one person, but the frame is everyone. PickCam turns any multi-person video into a fancam of whoever you pick: tap a person once and the app follows them to the end of the clip, reframing every frame around them for 9:16, 1:1, or 16:9. Version 1.2 adds Lock-On, which pins the subject's face, torso, or body center to one spot on screen while the background moves — a look dance editors usually build by hand with point tracking and keyframes.\n\nEverything runs on-device; there is no server and no account, and video never leaves the device. A Core ML person detector (D-FINE-N) works alongside Apple's Vision framework, while a face-embedding model (AuraFace) and full-body appearance features re-identify the chosen subject after occlusions, crossings, scene cuts, and re-entries — the hard part of this problem is not finding people, it's not losing the *right* one. For clips where dancers cross constantly, an optional precision-tracking pack (EdgeTAM video-memory models, about 54 MB) is delivered as Apple-hosted On-Demand Resources, so the app itself stays under 100 MB. On a ground-truth benchmark measured on a real device (group-dance clips labeled once per second), the share of time spent on the right person rose from 40.3% in v1.1 to 72.8% by default, and from 82.7% to 98.9% on the real clips with precision tracking. All bundled weights are Apache-2.0.\n\nLock-On is split into two passes: a template tracker follows the chosen point every frame, then a layout pass picks the smallest zoom (at most 25%) that keeps the whole person in frame and smooths the crop within the region where it stays inside the source frame — so there are never black bars. In synthetic tests, face jitter in the output fell from 1.39% / 2.46% of frame height with smooth follow to 0.50% / 0.33% with Lock-On. Because layout is separate from tracking, changing the framing re-lays out the path instantly, and the editor preview is exactly what gets exported. Subjects can be switched mid-video with a glide or a cut, and keyframes fix any missed detection. Export runs through AVFoundation with Metal-based upscaling up to 4K, monetized with StoreKit 2 subscriptions and a rewarded-ad, daily-quota free tier. Localized in eight languages.",
+    "description": "Group dance videos, concerts, school recitals: the moment you want is often one person, but the frame holds everyone. PickCam turns any multi-person video into a fancam of whoever you pick. Tap a person once and the app follows them to the end of the clip, reframing every frame around them, even through crossings, scene cuts, and re-entries.\n\nEverything runs on the device: there is no server and no account, and your video never leaves your phone.",
     "icon": "/projects/pickcam/icon.webp",
     "accentColor": "#1E86FD",
     "screenshots": [
@@ -131,47 +81,23 @@
       "/projects/pickcam/screenshot-5.webp",
       "/projects/pickcam/screenshot-6.webp"
     ],
-    "platforms": ["iOS", "iPadOS"],
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "Android"
+    ],
     "status": "App Store",
     "year": 2026,
     "features": [
-      "Tap one person in a group video and get a fancam — AI follows them to the end",
-      "Lock-On pins the face, torso, or body center to one spot while the background moves, zooming only when needed",
-      "Switch to another person mid-video — the camera glides over, or cuts",
-      "On-device detection and face re-identification that survives occlusion, crossings, scene cuts, and re-entry",
-      "Optional precision-tracking pack for crowded choreography (Apple-hosted On-Demand Resources)",
-      "The preview is the export — flip between Result and Original to see the exact crop",
-      "Reframe to 9:16, 1:1, or 16:9 and export up to 4K (HEVC/H.264) with Metal-based upscaling",
-      "Native on iPhone and iPad, localized in eight languages"
-    ],
-    "techStack": [
-      "Swift",
-      "SwiftUI",
-      "Swift Concurrency (async/await)",
-      "Observation (@Observable)",
-      "MVVM + protocol-based service layer",
-      "XcodeGen",
-      "XCTest",
-      "PyTorch + coremltools (model conversion)"
-    ],
-    "apis": [
-      "Vision",
-      "Core ML",
-      "AVFoundation",
-      "Core Image",
-      "Metal / MetalFX",
-      "On-Demand Resources",
-      "StoreKit 2",
-      "WidgetKit",
-      "ActivityKit (Live Activities)",
-      "PhotosUI",
-      "UserNotifications",
-      "AppTrackingTransparency",
-      "Google Mobile Ads SDK",
-      "User Messaging Platform (UMP)"
+      "Tap one person in a group video and get a fancam that follows them to the end",
+      "Lock-On keeps their face, torso, or body center at one spot on screen",
+      "Switch to another person mid-video, with a glide or a cut",
+      "Reframe to 9:16, 1:1, or 16:9; the preview is exactly what gets exported",
+      "Localized in eight languages"
     ],
     "links": {
       "appStore": "https://apps.apple.com/en/app/pickcam/id6789791939",
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.cjongmin.pickcam",
       "website": "https://cjmin.me/app/pickcam/"
     }
   }

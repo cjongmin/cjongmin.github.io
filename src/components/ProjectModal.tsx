@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
-import { X, Github, Globe, ImageOff, Layers, Cpu } from 'lucide-react'
+import { X, Github, Globe, ImageOff } from 'lucide-react'
 import { Project } from '../data/projects'
 import AppIcon from './AppIcon'
 
@@ -15,8 +15,6 @@ function renderEmphasis(text: string) {
     /^\*[^*\n]+\*$/.test(part) ? <em key={i}>{part.slice(1, -1)}</em> : part,
   )
 }
-
-const CHIP = 'text-[13px] font-medium px-2.5 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-secondary border border-black/[0.05] dark:border-white/[0.07]'
 
 function statusBadgeClass(status?: Project['status']): string {
   switch (status) {
@@ -52,6 +50,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   const links = [
     project.links?.appStore   && { label: 'App Store',  icon: AppStoreGlyph, href: project.links.appStore },
+    project.links?.googlePlay && { label: 'Google Play', icon: PlayGlyph,    href: project.links.googlePlay },
     project.links?.testFlight && { label: 'TestFlight', icon: AppStoreGlyph, href: project.links.testFlight },
     project.links?.github     && { label: 'GitHub',     icon: Github,        href: project.links.github },
     project.links?.website    && { label: 'Website',    icon: Globe,         href: project.links.website },
@@ -77,7 +76,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-2xl max-h-[86vh] overflow-y-auto glass-card p-6 sm:p-8 shadow-2xl"
+          className="relative w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-2xl border border-black/[0.06] dark:border-white/[0.1] bg-white dark:bg-[#1C1C1E] p-6 sm:p-8 shadow-2xl"
         >
           {/* Close */}
           <button
@@ -103,7 +102,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.tagline}
               </p>
               <div className="flex items-center gap-1.5 flex-wrap mt-2">
-                {project.status && (
+                {project.status && project.status !== 'App Store' && (
                   <span className={`text-[12px] font-semibold px-2 py-0.5 rounded-full leading-none ${statusBadgeClass(project.status)}`}>
                     {project.status}
                   </span>
@@ -156,32 +155,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           )}
 
-          {/* Tech stack + APIs */}
-          {((project.techStack?.length ?? 0) > 0 || (project.apis?.length ?? 0) > 0) && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              {project.techStack && project.techStack.length > 0 && (
-                <div>
-                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-secondary uppercase tracking-widest mb-2">
-                    <Cpu size={11} /> Tech Stack
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map(t => <span key={t} className={CHIP}>{t}</span>)}
-                  </div>
-                </div>
-              )}
-              {project.apis && project.apis.length > 0 && (
-                <div>
-                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-secondary uppercase tracking-widest mb-2">
-                    <Layers size={11} /> Frameworks & APIs
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.apis.map(a => <span key={a} className={CHIP}>{a}</span>)}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Links */}
           {links.length > 0 && (
             <div className="flex flex-wrap gap-2">
@@ -192,7 +165,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-stat={`project:${project.id}:${label}`}
-                  className={label === 'App Store' ? 'btn-primary' : 'btn-secondary'}
+                  className={label === 'App Store' || label === 'Google Play' ? 'btn-primary' : 'btn-secondary'}
                 >
                   <Icon size={14} />
                   {label}
@@ -225,6 +198,16 @@ function Screenshot({ src, alt }: { src: string; alt: string }) {
       onError={() => setError(true)}
       className="shrink-0 h-[300px] w-auto rounded-xl border border-black/[0.06] dark:border-white/[0.08] object-contain"
     />
+  )
+}
+
+// A plain triangle for Google Play links: a play sign, not the store's logo
+function PlayGlyph({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M7 4.5v15l12-7.5z" />
+    </svg>
   )
 }
 

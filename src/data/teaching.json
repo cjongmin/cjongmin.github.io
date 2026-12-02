@@ -1,5 +1,13 @@
 [
   {
+    "id": "ee20016-fall-2026",
+    "course": "EE.20016 EE Career Development II",
+    "term": "Fall 2026",
+    "role": "Teaching Assistant",
+    "instructor": "Prof. Jung-Woo Choi",
+    "institution": "KAIST"
+  },
+  {
     "id": "ee70038-spring-2026",
     "course": "EE.70038 Speech Recognition Systems",
     "term": "Spring 2026",

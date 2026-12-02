@@ -36,7 +36,7 @@
     size: A4;
     margin: 13mm 17mm 11mm 17mm;
     @bottom-center {
-      content: "Jongmin Choi · Curriculum Vitae · Updated September 2026 · " counter(page) " / " counter(pages);
+      content: "Jongmin Choi · Curriculum Vitae · Updated December 2026 · " counter(page) " / " counter(pages);
       font-family: 'SourceSans', sans-serif;
       font-size: 7.4pt;
       color: #a8a8ad;
@@ -103,7 +103,10 @@
     margin: 0 0 5pt 0;
     padding-bottom: 2pt;
     border-bottom: 0.6pt solid #ccd4de;
+    break-after: avoid;
   }
+  /* a short section moves to the next page whole rather than splitting */
+  section.keep { break-inside: avoid; }
 
   .lede {
     margin: 0;
@@ -160,6 +163,10 @@
   }
   .detail b { color: #26262c; font-weight: 600; }
   .detail .dot { color: #bdbdc4; margin: 0 4pt; }
+  /* a course's instructor, on the same line as the course */
+  .degree .instr { font-size: 8.7pt; color: #55555c; }
+  .degree .instr b { color: #26262c; font-weight: 600; }
+  .degree .instr .dot { color: #bdbdc4; margin: 0 4pt; }
 
   /* ============================================================
      Publications
@@ -178,7 +185,8 @@
     break-inside: avoid;
   }
   .pub:first-of-type { margin-top: 0; }
-  .pub .tag { flex: 0 0 60pt; padding-top: 0.6pt; }
+  /* padding-top puts the venue's baseline on the title's (the title is set larger): measured in the PDF */
+  .pub .tag { flex: 0 0 60pt; padding-top: 1.67pt; }
   .pub .tag .v {
     font-family: 'SourceSerif', serif;
     font-size: 8.9pt;
@@ -336,7 +344,7 @@
       <div class="body">
         <div class="degree">M.S. in Electrical Engineering</div>
         <div class="detail">
-          Advisor: <b>Prof. Joon Son Chung</b><span class="dot">·</span>Multimodal AI (MMAI) Lab<span class="dot">·</span>GPA <b>4.06 / 4.30</b>
+          Advisor: <b>Prof. Joon Son Chung</b><span class="dot">·</span>Multimodal AI (MMAI) Lab<span class="dot">·</span>GPA <b>4.10 / 4.30</b>
         </div>
       </div>
       <div class="when">Mar 2025 &ndash; Feb 2027 (expected)</div>
@@ -393,6 +401,22 @@
     </div>
 
     <div class="pub">
+      <div class="tag"><div class="v">2026</div></div>
+      <div class="body">
+        <div class="title">ECO: Evidence-Centric Optimization for Robust Reasoning under Joint Audio-Visual Corruption</div>
+        <div class="authors">Kyeongha Rho*, Tae Wook Haam*, <span class="me">Jongmin Choi</span>, Kangwook Jang, Joon Son Chung</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="tag"><div class="v">2026</div></div>
+      <div class="body">
+        <div class="title">GroundSpoof: Manipulation-Grounded Audio Deepfake Detection with Verifiable Explanations</div>
+        <div class="authors"><span class="me">Jongmin Choi</span>*, Seongyu Kim*, Doyeop Kwak, Joon Son Chung</div>
+      </div>
+    </div>
+
+    <div class="pub">
       <div class="tag"><div class="v">arXiv 2026</div><div class="t">Preprint</div></div>
       <div class="body">
         <div class="title">OmniKVQuant: KV Cache Quantization for Omni-LLMs</div>
@@ -402,27 +426,29 @@
     </div>
   </section>
 
-  <section>
+  <section class="keep">
     <h2>Teaching Experience</h2>
 
-    <div class="entry">
-      <div class="body">
-        <div class="inst">EE.70038 &mdash; Speech Recognition Systems <span class="where">— KAIST</span></div>
-        <div class="detail">Teaching Assistant<span class="dot">·</span>Instructor: <b>Prof. Joon Son Chung</b></div>
-      </div>
+    <!-- One role line; the courses are listed beneath it, one line each, newest first -->
+    <div class="inst">Teaching Assistant <span class="where">— KAIST</span></div>
+
+    <div class="entry degree-row">
+      <div class="body"><div class="degree">EE.20016 &mdash; EE Career Development II<span class="instr"><span class="dot">·</span>Instructor: <b>Prof. Jung-Woo Choi</b></span></div></div>
+      <div class="when">Fall 2026</div>
+    </div>
+
+    <div class="entry degree-row">
+      <div class="body"><div class="degree">EE.70038 &mdash; Speech Recognition Systems<span class="instr"><span class="dot">·</span>Instructor: <b>Prof. Joon Son Chung</b></span></div></div>
       <div class="when">Spring 2026</div>
     </div>
 
-    <div class="entry">
-      <div class="body">
-        <div class="inst">EE.40034 &mdash; Deep Learning for Visual Understanding <span class="where">— KAIST</span></div>
-        <div class="detail">Teaching Assistant<span class="dot">·</span>Instructor: <b>Prof. Joon Son Chung</b></div>
-      </div>
+    <div class="entry degree-row">
+      <div class="body"><div class="degree">EE.40034 &mdash; Deep Learning for Visual Understanding<span class="instr"><span class="dot">·</span>Instructor: <b>Prof. Joon Son Chung</b></span></div></div>
       <div class="when">Fall 2025</div>
     </div>
   </section>
 
-  <section>
+  <section class="keep">
     <h2>Skills</h2>
     <div class="skills">
       <b>Research &amp; ML:</b> Python, PyTorch<span class="dot">·</span><b>iOS Development:</b> Swift, SwiftUI,

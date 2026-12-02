@@ -19,9 +19,10 @@ The PDF is written straight into `public/`, which is what the website's
 ## Editing
 
 Everything lives in `cv.html`: content in the `<body>`, styling in the `<style>`
-block at the top. The layout is tuned to fit on a single page — if you add
-entries, check the page count after rebuilding and adjust `section { margin-top }`
-or the base `font-size` if it spills onto a second page.
+block at the top. It runs to two pages since December 2026: headings never end a
+page, and short sections (`<section class="keep">`: Teaching, Skills) move to the
+next page whole instead of splitting. Most text has its own size in pt, so the
+base `font-size` barely changes the length; spacing and `line-height` do.
 
 Fonts: Source Serif 4 (headings, titles) + Source Sans 3 (body), with a Noto Sans KR
 subset covering only the Korean glyphs used in the document.

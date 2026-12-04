@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 // The FiTS frequency-response demo, placed in a post by a :::fits-frequency-demo block.
 // It draws the continuous-time subthreshold magnitude response of a standard LIF neuron and of an
@@ -26,7 +26,8 @@ const FS_STROKE = 'stroke-[#208d6d] dark:stroke-[#36a984]'
 const FS_FILL = 'fill-[#208d6d] dark:fill-[#36a984]'
 const LIF_STROKE = 'stroke-[#9ba7b5] dark:stroke-[#7d8a99]'
 
-export default function FitsFrequencyDemo({ title, description }: { title?: string; description?: string }) {
+// note: the footnote, rendered by the post (so its maths is typeset like the post's)
+export default function FitsFrequencyDemo({ title, description, note }: { title?: string; description?: string; note?: ReactNode }) {
   const id = useId()
   const [target, setTarget] = useState(10)
   const [reading, setReading] = useState<number | null>(null)
@@ -102,7 +103,7 @@ export default function FitsFrequencyDemo({ title, description }: { title?: stri
             <text key={f} x={x(f)} y={H - padB + 19 * k} textAnchor="middle" fontSize={tick} className="fill-current text-secondary tabular-nums">{f}</text>
           ))}
           <text x={(padL + W - padR) / 2} y={H - 5 * k} textAnchor="middle" fontSize={tick} className="fill-current text-secondary">Frequency (Hz)</text>
-          <text transform={`translate(${13 * k} ${(y(0) + y(1)) / 2}) rotate(-90)`} textAnchor="middle" fontSize={tick} className="fill-current text-secondary">Normalized |H|</text>
+          <text transform={`translate(${13 * k} ${(y(0) + y(1)) / 2}) rotate(-90)`} textAnchor="middle" fontSize={tick} className="fill-current text-secondary">Normalized magnitude</text>
 
           <path d={path(lif)} fill="none" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" className={LIF_STROKE} />
           <text x={x(lifLabelAt)} y={y(lif(lifLabelAt)) + 17 * k} textAnchor="end" fontSize={tick} className="fill-current text-secondary">Standard LIF</text>
@@ -142,11 +143,11 @@ export default function FitsFrequencyDemo({ title, description }: { title?: stri
         </span>
       </div>
 
-      <p className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] text-[12px] sm:text-[12.5px] leading-relaxed text-secondary">
-        Each curve is normalized by its own peak. This illustration shows continuous-time subthreshold responses without
-        spikes or resets; it is not a learned result or empirical measurement. µ = 2π × 4 s⁻¹ and ρ = 2π × 3 s⁻¹ are fixed
-        demonstration values, κ* comes from the inverse in Theorem 1, and the 2–25 Hz range is illustrative.
-      </p>
+      {note && (
+        <p className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] text-[12.5px] sm:text-[13.5px] leading-relaxed text-secondary">
+          {note}
+        </p>
+      )}
     </section>
   )
 }

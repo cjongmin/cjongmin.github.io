@@ -60,7 +60,7 @@ $$
 
 The two attention terms come from the video-masked and audio-masked branches, and $\mathcal{V}$ and $\mathcal{A}$ are the video and audio token positions. At each modality's positions, $\alpha$ weights the branch in which that modality was visible and $1-\alpha$ weights the other. The question positions are averaged. $\alpha$ is not computed for each input. We estimate one fixed value per model and reuse it.
 
-:::details How α is estimated, and how video-SALMONN differs
+:::details How $\alpha$ is estimated, and how video-SALMONN differs
 We estimate $\alpha$ from 100 random AVHBench examples. It is 0.8 for VideoLLaMA2 and 0.9 for Qwen2.5-Omni.
 
 video-SALMONN combines audio and video features along the channel dimension at shared token positions, so there is no separate audio or video position to weight. For it, we simply add the two branches' audio-visual hidden states and average the question positions.

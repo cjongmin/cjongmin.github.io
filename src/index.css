@@ -242,7 +242,8 @@ svg.lucide[width="20"] { width: 20px; height: 20px; }
 
 /* Maths in talk posts (MathJax SVG, rendered at build time). Preflight makes every svg a
    block; keep formulas inline (inline maths) or centred on their own line (display). */
-.mjx-inline svg, .mjx-block svg { display: inline-block; max-width: none; }
+/* overflow: visible, as in MathJax's own stylesheet: a glyph may reach a little past the measured box */
+.mjx-inline svg, .mjx-block svg { display: inline-block; max-width: none; overflow: visible; }
 .mjx-block mjx-container { display: block; }
 
 /* Printing a talk post: only the article, in normal document flow. The overlay sits in

@@ -7,7 +7,7 @@ import { talkContent } from '../data/talkContent'
 import { Publication, publications } from '../data/publications'
 import { profile } from '../data/profile'
 import { people } from '../data/people'
-import { Block, MarkdownBody, parseMarkdown } from '../lib/markdown'
+import { Block, MarkdownBody, parseMarkdown, plainText, renderInline } from '../lib/markdown'
 import PaperLinks from './PaperLinks'
 import TalkComments from './TalkComments'
 import Lightbox, { LightboxImage } from './Lightbox'
@@ -228,7 +228,7 @@ export default function TalkDetail({ talk, onClose, onNavigate, standalone = fal
         </m.div>
 
         <AnimatePresence>
-          {zoom && <Lightbox image={zoom} onClose={closeZoom} />}
+          {zoom && <Lightbox image={{ ...zoom, alt: plainText(zoom.alt) }} caption={renderInline(zoom.alt)} onClose={closeZoom} />}
         </AnimatePresence>
       </m.div>
     </AnimatePresence>

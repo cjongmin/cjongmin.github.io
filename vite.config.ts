@@ -97,7 +97,16 @@ function stripDraftTalks(): Plugin {
  * paths, fill = currentColor), so it looks the same in every browser and needs no
  * maths fonts, stylesheet or script at runtime. The SVG travels inside the post's
  * text as a marker that src/lib/markdown.tsx turns back into markup.
+ *
+ * MathJax sizes its SVG in ex, the x-height of the surrounding font. Inter's x-height
+ * is large (0.55em against Computer Modern's 0.44em), so in ex the maths came out
+ * about 1.24× the text. The sizes are rewritten in em instead, at MATH_SCALE × the
+ * text size, where Computer Modern's capitals stand as tall as Inter's, the way
+ * maths and text match in a LaTeX paper.
  */
+const MATH_SCALE = 1.08
+const MATH_EX = 0.442   // MathJax's TeX fonts: 1ex = 0.442em of the maths
+
 function prerenderMath(): Plugin {
   const adaptor = liteAdaptor()
   RegisterHTMLHandler(adaptor)
@@ -105,10 +114,13 @@ function prerenderMath(): Plugin {
     InputJax: new TeX({ packages: AllPackages }),
     OutputJax: new SVG({ fontCache: 'none' }),
   })
+  const em = (ex: string) => `${+(parseFloat(ex) * MATH_EX * MATH_SCALE).toFixed(3)}em`
   const svg = (tex: string, display: boolean) => {
     const label = tex.trim().replace(/\s+/g, ' ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
     const html = adaptor.outerHTML(doc.convert(tex.trim(), { display }))
       .replace('<svg ', `<svg aria-label="${label}" `)
+      .replace(/(width|height)="(-?[\d.]+)ex"/g, (_, attr, v) => `${attr}="${em(v)}"`)
+      .replace(/vertical-align: (-?[\d.]+)ex/g, (_, v) => `vertical-align: ${em(v)}`)
     return encodeURIComponent(html)
   }
   return {

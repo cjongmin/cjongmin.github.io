@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { m } from 'framer-motion'
 import { X } from 'lucide-react'
 
@@ -13,7 +13,8 @@ export interface LightboxImage {
  * outside closes it. On a narrow screen a wide image (a diagram, a row of plots)
  * is shown taller and pans sideways instead of shrinking to the screen width.
  */
-export default function Lightbox({ image, onClose }: { image: LightboxImage; onClose: () => void }) {
+// caption: the caption as markup (a talk post's, with its maths); without it the alt text is shown
+export default function Lightbox({ image, caption, onClose }: { image: LightboxImage; caption?: ReactNode; onClose: () => void }) {
   const [pan, setPan] = useState(false)
   const onLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const { naturalWidth: w, naturalHeight: h } = e.currentTarget
@@ -70,7 +71,7 @@ export default function Lightbox({ image, onClose }: { image: LightboxImage; onC
         {pan && <p className="mt-2 text-[13px] text-white/60">Swipe to see the whole figure</p>}
         {image.alt && (
           <figcaption className="mt-3 max-w-[760px] px-2 text-center text-[14px] leading-relaxed text-white/80">
-            {image.alt}
+            {caption ?? image.alt}
           </figcaption>
         )}
       </m.figure>

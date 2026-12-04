@@ -1,5 +1,6 @@
 import { Fragment, ReactNode } from 'react'
 import FitsFrequencyDemo from '../components/FitsFrequencyDemo'
+import LifContrastFigure from '../components/LifContrastFigure'
 import { Brain, CalendarDays, CalendarPlus, ChevronRight, Clock, Info, Landmark, MapPin, Presentation, Users } from 'lucide-react'
 
 /**
@@ -33,8 +34,10 @@ import { Brain, CalendarDays, CalendarPlus, ChevronRight, Clock, Info, Landmark,
  *                          → a rounded card set apart from the sections: label, illustration,
  *                            title and subtitle, the text, and a closing note under a rule.
  *                            Its title is not a heading, so it stays out of the contents box.
- *   :::fits-frequency-demo Title: … / Description: … → the FiTS frequency-response demo
- *                          (src/components/FitsFrequencyDemo.tsx); other *-demo names render nothing
+ *   :::fits-frequency-demo Title: … / Description: … / Note: … → the FiTS frequency-response demo
+ *                          (src/components/FitsFrequencyDemo.tsx)
+ *   :::lif-contrast-demo   Title: … / Note: … → standard vs adaptive LIF response families
+ *                          (src/components/LifContrastFigure.tsx); other *-demo names render nothing
  *
  * Parsing produces plain data, so the same headings feed the table of contents.
  */
@@ -315,6 +318,17 @@ function splitNote(value: string): [string, string | undefined] {
 // so narrow lines don't open wide gaps, wider screens never hyphenate.
 const JUSTIFY = 'text-justify hyphens-auto [hyphenate-limit-chars:10_4_4] sm:hyphens-manual'
 
+// Figure captions, a little smaller than the text like a paper's \small
+const CAPTION = 'text-[13px] sm:text-[14.5px] leading-relaxed text-secondary'
+
+/** Text for alt attributes and labels: inline maths becomes its TeX source. */
+export function plainText(text: string): string {
+  return text.replace(/@@MATH@@([^@]+)@@/g, (_, enc: string) => {
+    const label = decodeURIComponent(enc).match(/aria-label="([^"]*)"/)?.[1] ?? ''
+    return label.replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+  })
+}
+
 // **bold**, *italic*, `code`, [text](url)
 export function renderInline(text: string): ReactNode[] {
   return text.split(/(@@MATH@@[^@]+@@|\{\{[^}]+\}\}|==[^=]+==|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
@@ -406,15 +420,15 @@ export function MarkdownBody({ blocks, onImageClick }: {
                 <button
                   type="button"
                   onClick={() => onImageClick?.({ src: b.src, alt: b.alt, chart })}
-                  aria-label={`Enlarge image${b.alt ? `: ${b.alt}` : ''}`}
+                  aria-label={`Enlarge image${b.alt ? `: ${plainText(b.alt)}` : ''}`}
                   className={`block w-full cursor-zoom-in transition-shadow hover:shadow-md ${chart
                     // charts keep a white ground in dark mode too, so their axes stay readable
                     ? 'rounded-2xl bg-white p-3 sm:p-5 border border-black/[0.06] dark:border-white/[0.08]'
                     : 'rounded-2xl overflow-hidden'}`}
                 >
-                  <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="w-full h-auto" />
+                  <img src={b.src} alt={plainText(b.alt)} loading="lazy" decoding="async" className="w-full h-auto" />
                 </button>
-                {b.alt && <figcaption className="mt-2.5 sm:mt-3 text-[13px] sm:text-[14px] leading-relaxed text-secondary text-center">{renderInline(b.alt)}</figcaption>}
+                {b.alt && <figcaption className={`mt-2.5 sm:mt-3 ${CAPTION} text-center`}>{renderInline(b.alt)}</figcaption>}
               </figure>
             )
           }
@@ -450,9 +464,13 @@ export function MarkdownBody({ blocks, onImageClick }: {
           case 'event':
             return <EventTicket key={i} fields={b.fields} />
           case 'demo':
-            return b.name === 'fits-frequency-demo'
-              ? <FitsFrequencyDemo key={i} title={b.fields.title} description={b.fields.description} />
-              : null
+            if (b.name === 'fits-frequency-demo')
+              return <FitsFrequencyDemo key={i} title={b.fields.title} description={b.fields.description}
+                                        note={b.fields.note && renderInline(b.fields.note)} />
+            if (b.name === 'lif-contrast-demo')
+              return <LifContrastFigure key={i} title={b.fields.title && renderInline(b.fields.title)}
+                                        note={b.fields.note && renderInline(b.fields.note)} />
+            return null
           case 'details':
             return (
               <details key={i} className="group mt-6 rounded-xl border border-black/[0.06] dark:border-white/[0.08]
@@ -485,12 +503,12 @@ export function MarkdownBody({ blocks, onImageClick }: {
                     <button
                       type="button"
                       onClick={() => onImageClick?.({ src: fig.src, alt: fig.alt, chart: false })}
-                      aria-label={`Enlarge image${fig.alt ? `: ${fig.alt}` : ''}`}
+                      aria-label={`Enlarge image${fig.alt ? `: ${plainText(fig.alt)}` : ''}`}
                       className="block w-full rounded-2xl overflow-hidden cursor-zoom-in transition-shadow hover:shadow-md"
                     >
-                      <img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" className="w-full h-auto" />
+                      <img src={fig.src} alt={plainText(fig.alt)} loading="lazy" decoding="async" className="w-full h-auto" />
                     </button>
-                    {fig.alt && <figcaption className="mt-2.5 text-[12.5px] sm:text-[13px] leading-snug text-secondary text-center">{renderInline(fig.alt)}</figcaption>}
+                    {fig.alt && <figcaption className={`mt-2.5 ${CAPTION} text-center`}>{renderInline(fig.alt)}</figcaption>}
                   </figure>
                 )}
                 <h3 className="mt-6 sm:mt-7 text-[19px] sm:text-[23px] font-semibold tracking-tight leading-snug text-[#1D1D1F] dark:text-[#F5F5F7]">
@@ -518,13 +536,13 @@ export function MarkdownBody({ blocks, onImageClick }: {
                 <button
                   type="button"
                   onClick={() => onImageClick?.({ src: fig.src, alt: fig.alt, chart: true })}
-                  aria-label={`Enlarge image: ${fig.alt}`}
+                  aria-label={`Enlarge image: ${plainText(fig.alt)}`}
                   className="block w-full rounded-xl overflow-hidden bg-white cursor-zoom-in"
                 >
-                  <img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" className="w-full h-auto" />
+                  <img src={fig.src} alt={plainText(fig.alt)} loading="lazy" decoding="async" className="w-full h-auto" />
                 </button>
                 {fig.alt && (
-                  <figcaption className="mt-2 text-[12.5px] sm:text-[13px] lg:text-[12px] xl:text-[13px] leading-snug text-secondary text-center">
+                  <figcaption className={`mt-2.5 ${CAPTION} text-center`}>
                     {renderInline(fig.alt)}
                   </figcaption>
                 )}
@@ -533,7 +551,7 @@ export function MarkdownBody({ blocks, onImageClick }: {
             return (
               <div key={i} className="mt-4 sm:mt-5 flow-root">
                 {figure('hidden lg:block float-right w-1/2 ml-8 mb-3 mt-1')}
-                <div className="[&>*:first-child]:mt-0">
+                <div className="[&>*:first-child]:mt-0 lg:[&_p]:hyphens-auto">
                   <MarkdownBody blocks={b.blocks} onImageClick={onImageClick} />
                 </div>
                 {figure('lg:hidden mt-6 max-w-[560px] mx-auto')}
@@ -580,8 +598,8 @@ export function MarkdownBody({ blocks, onImageClick }: {
           case 'math':
             return (
               // centred; a formula wider than the column scrolls inside its own box instead of overflowing
-              <div key={i} className="mjx-block mt-6 mb-2 overflow-x-auto overflow-y-hidden py-2 text-center
-                                      text-[#1D1D1F] dark:text-[#F5F5F7] text-[15px] sm:text-[18px]"
+              <div key={i} className="mjx-block mt-5 mb-1 overflow-x-auto overflow-y-hidden py-2 text-center
+                                      text-body text-[15px] sm:text-[17px]"
                    dangerouslySetInnerHTML={{ __html: b.html }} />
             )
           case 'quote':

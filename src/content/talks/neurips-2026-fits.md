@@ -14,38 +14,46 @@ This was the starting point for FiTS. We explore interpretable neuronal diversit
 # Background — From Perceptrons to Spiking Neurons
 
 :::lead
-A conventional perceptron computes a weighted sum of its inputs and applies an activation function. A biological neuron works differently: ions move through channels in its cell membrane, changing the electrical potential across that membrane. When the conditions are right, the neuron generates an *action potential* that propagates to other neurons.
+A conventional perceptron computes a weighted sum of its inputs and applies an activation function. A biological neuron works differently: ions move through various channels in its cell membrane, changing the membrane voltage over time. These temporal dynamics determine when the neuron generates an action potential to communicate with other neurons.
 
-**Spiking Neural Networks (SNNs)** capture some of this time-dependent behavior in simplified mathematical models. One of the most common is the **Leaky Integrate-and-Fire (LIF)** neuron. Its membrane voltage integrates incoming current, gradually leaks over time, and generates a spike when it reaches a threshold. The voltage is then reset.
+Spiking Neural Networks (SNNs) capture some of this time-dependent behavior through simplified mathematical models. One of the most common is the Leaky Integrate-and-Fire (LIF) neuron. Its membrane voltage integrates incoming current while gradually leaking over time. When the voltage reaches a threshold, the neuron generates a spike, and the voltage is then reset.
 
-![The cell membrane of a standard LIF neuron: input current I flows in, and the leak −μV pulls the membrane potential V back.](/talks/fits/membrane-lif.webp)
+![The cell membrane of a standard LIF neuron: the input current $I$ flows in, and the leak $-\mu V$ pulls the membrane voltage $V$ back.](/talks/fits/membrane-lif.webp)
 :::
 
-Before a spike and reset, the membrane voltage follows a particularly simple equation:
+Without spike generation and reset, the membrane voltage follows a simple differential equation:
 
 $$
-\dot V(t)=-\mu V(t)+I(t), \qquad \mu=1/\tau_m.
+\frac{dV(t)}{dt}=-\mu V(t)+I(t),\qquad \mu=\frac{1}{\tau_m}.
 $$
 
-Here, $V(t)$ is membrane voltage, $I(t)$ is input current, and $\tau_m$ is the membrane time constant. The input increases the voltage, while the leak term pulls it back down.
+Here, $V(t)$ is the membrane voltage, $I(t)$ is the input current, and $\tau_m$ is the membrane time constant, which determines how long the influence of past inputs persists.
 
-:::details A little signal processing: magnitude, phase, and group delay
-A **Fourier transform** lets us describe a time-varying signal in terms of its frequency components. A **Laplace transform** is useful for studying differential equations like the one above through a *transfer function*. For a stable linear system, its frequency response can be written as
+A spiking neuron thus processes information not only through its synaptic weights but also through its own intrinsic dynamics. Even with the same input, neurons with different dynamical parameters can produce different responses.
+
+**How, then, can we understand what these parameters actually do to a neuron's response?**
+
+## A little signal processing: magnitude, phase, and group delay
+
+A Fourier transform lets us view a time-varying signal as a combination of different frequency components. A Laplace transform allows us to express linear differential equations like the one above through a transfer function and study how the system responds to each frequency component.
+
+For a stable linear system, its frequency response can be written as
 
 $$
-H(j\Omega)=|H(j\Omega)|e^{j\phi(\Omega)}.
+H(j\Omega)=|H(j\Omega)|\,e^{j\phi(\Omega)}.
 $$
 
-- **Magnitude response**, $|H(j\Omega)|$: How strongly does the system respond to each frequency?
-- **Phase response**, $\phi(\Omega)$: How does the phase of each component change?
-- **Group delay**, $\tau_g(\Omega)=-d\phi(\Omega)/d\Omega$: How does that phase change affect the timing of nearby frequency components?
+- **Magnitude response,** $|H(j\Omega)|$: How strongly does the system respond to each frequency component?
+- **Phase response,** $\phi(\Omega)$: How does the phase of each frequency component change?
+- **Group delay,** $\tau_g(\Omega)=-d\phi(\Omega)/d\Omega$: How much are components around a particular frequency delayed?
 
-These are the two views that matter for FiTS: *magnitude* leads to FS, while *phase and group delay* motivate TS.
-:::
+For a spiking neuron, both response strength and timing matter. When frequency components contribute to the membrane voltage can change when—or whether—the voltage crosses its spiking threshold.
 
-# Motivation — Why Is Standard LIF a Low-Pass Filter?
+These are the two perspectives behind FiTS: magnitude response motivates Frequency Selectivity (FS), while phase response and group delay motivate Temporal Shaping (TS).
 
-If we analyze the **subthreshold** LIF equation as a linear system, its frequency response is
+# Motivation — Beyond Low-Pass Filtering: Learning from Biological Neurons
+
+Applying the Laplace transform to the subthreshold dynamics of a standard LIF neuron gives the following frequency response:
 
 $$
 H_{\mathrm{LIF}}(j\Omega)=\frac{1}{\mu+j\Omega},
@@ -53,23 +61,41 @@ H_{\mathrm{LIF}}(j\Omega)=\frac{1}{\mu+j\Omega},
 |H_{\mathrm{LIF}}(j\Omega)|=\frac{1}{\sqrt{\mu^2+\Omega^2}}.
 $$
 
+Regardless of the membrane time constant, the magnitude response decreases with increasing frequency and always peaks at 0 Hz. In other words, even if we assign different time constants to individual neurons, their subthreshold dynamics remain low-pass.
+
+Could we make neurons exhibit more diverse frequency response characteristics?
+
+**Biological neurons offer an interesting clue.**
+
 :::lead
-The magnitude decreases as the input frequency increases. Its maximum is at **0 Hz**. In other words, the standard LIF neuron's *subthreshold membrane dynamics* act as a **low-pass filter (LPF)**.
+Through various ion channels and adaptation mechanisms, biological neurons exhibit much richer temporal dynamics. Some neurons exhibit intrinsic resonance, responding more strongly to inputs at particular nonzero frequencies.
 
-Here, biology offers an interesting clue. Some biological neurons exhibit **intrinsic resonance**, responding more strongly to particular input frequencies because of their membrane and ion-channel dynamics. An **adaptive LIF** model captures an aspect of this behavior by introducing a voltage-dependent adaptation current, $a(t)$:
+Inspired by these biological mechanisms, we consider an adaptive LIF model that incorporates a voltage-dependent adaptation current:
 
-![Adaptive LIF adds a voltage-dependent adaptation current a, through a channel that opens with V.](/talks/fits/membrane-adaptive-lif.webp)
+$$
+\begin{aligned}
+\frac{dV(t)}{dt}&=-\mu V(t)+I(t)-\eta\,a(t),\\[6pt]
+\frac{da(t)}{dt}&=-\rho\,a(t)+\gamma V(t),\qquad \rho=\frac{1}{\tau_a}.
+\end{aligned}
+$$
+
+Here, $a(t)$ is the adaptation current, $\tau_a$ is the adaptation time constant, and $\gamma$ and $\eta$ govern the interaction between the membrane voltage and the adaptation current.
+
+![Adaptive LIF adds a voltage-dependent adaptation current $a$, through a channel that opens with the membrane voltage $V$.](/talks/fits/membrane-adaptive-lif.webp)
 :::
 
-$$
-\dot V(t)=-\mu V(t)+I(t)-\eta a(t),
-\qquad
-\dot a(t)=-\rho a(t)+\gamma V(t).
-$$
+The membrane voltage drives the adaptation current, which in turn provides negative feedback to the membrane voltage. Under appropriate parameter settings, this interaction can shift the peak of the magnitude response away from 0 Hz, enabling frequency-selective behavior.
 
-This feedback can move the peak of the magnitude response away from 0 Hz.
+:::lif-contrast-demo
+Title: Diversity in parameters vs. diversity in responses
+Note: Continuous-time subthreshold magnitude responses, each normalized to its own maximum, without spikes or resets. Left: $\tau_m\in\{5,10,20,40\}\,\mathrm{ms}$. Right: $\mu=2\pi\cdot 4\,\mathrm{s}^{-1}$ and $\rho=2\pi\cdot 3\,\mathrm{s}^{-1}$, with the adaptation strength $\eta\gamma$ for each preferred frequency computed from the closed-form inverse in FiTS (Theorem 1). A theoretical illustration, not learned values.
+:::
 
-But that leads to a more useful question: **Instead of indirectly learning adaptation coefficients, could we let each neuron learn its preferred frequency directly?**
+This brings us back to our original question about neuronal diversity.
+
+**Rather than learning the underlying adaptation parameters and examining the resulting frequency response afterward, could we let each neuron directly learn its preferred frequency?**
+
+This is the motivation behind Frequency Selectivity (FS).
 
 # Method — Frequency Selectivity and Temporal Shaping
 
@@ -105,6 +131,7 @@ $$
 :::fits-frequency-demo
 Title: From a fixed low-pass peak to a learnable target frequency
 Description: Move the target-frequency slider to compare the normalized subthreshold magnitude responses of standard LIF and FS.
+Note: Each curve is normalized by its own peak. This illustration shows continuous-time subthreshold responses without spikes or resets; it is not a learned result or empirical measurement. $\mu=2\pi\cdot 4\,\mathrm{s}^{-1}$ and $\rho=2\pi\cdot 3\,\mathrm{s}^{-1}$ are fixed demonstration values, $\kappa^\star$ comes from the inverse in Theorem 1, and the 2–25 Hz range is illustrative.
 :::
 
 ## Temporal Shaping (TS)
@@ -125,7 +152,7 @@ $$
 \widetilde V_m[k+1]=(1-\lambda_m)\widetilde V_{m-1}[k+1]+\lambda_m V_m[k+1].
 $$
 
-![The TS module: a cascade of all-pass stages with λ-mixing of intermediate outputs.](/publications/fits-figure1-ts-module.webp "wide")
+![The TS module: a cascade of all-pass stages with $\lambda$-mixing of intermediate outputs.](/publications/fits-figure1-ts-module.webp "wide")
 
 A cascade of stable first-order all-pass stages contributes positive group delay. With $\lambda$-mixing, however, **both positive and negative group-delay shifts relative to the FS-only response** become possible.
 

@@ -1,14 +1,14 @@
-:::intuition What Should a Neuron Listen For?
+:::intuition Do All Neurons Need to Work the Same Way?
 Eyebrow: A personal intuition
-Subtitle: From biological neurons to frequency-selective temporal computation
+Subtitle: From neuronal diversity to interpretable temporal computation
 
-When several instruments play together, we can still follow the low notes of a bass or the higher notes of a melody. The same sound contains different frequency components, yet we can pay attention to particular ones.
+While studying spiking neural networks (SNNs), I found myself wondering about something. Although neurons within a layer learn different synaptic weights, the parameters governing their intrinsic dynamics are often shared. What if we introduced diversity not only in the connections between neurons, but also in how individual neurons process information over time?
 
-That made me wonder about the neurons in a neural network. For a spiking neuron, timing matters as well: a small change in timing can change whether the membrane voltage crosses its spiking threshold.
+To explore this idea, I wanted to first understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics, we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
 
-**What if a spiking neuron could learn both which frequency to respond to and when it should contribute?**
+**What if each neuron could learn which frequencies to respond to and when those responses should contribute to its membrane voltage?**
 
-This is the question behind **FiTS**. We factorize temporal computation *within each neuron* into **Frequency Selectivity (FS)** and **Temporal Shaping (TS)**.
+This was the starting point for FiTS. We explore interpretable neuronal diversity through two complementary mechanisms: Frequency Selectivity (FS) and Temporal Shaping (TS).
 :::
 
 # Background — From Perceptrons to Spiking Neurons

@@ -10,6 +10,8 @@ import { Brain, CalendarDays, CalendarPlus, ChevronRight, Clock, Info, Landmark,
  *   # Section            ## Subsection         (both appear in the contents box)
  *   plain paragraphs     - bullet / 1. numbered lists
  *   > callout            ---
+ *   ?> A research question?                      set apart in serif italic beside an accent line;
+ *   ?>[Label] A question?                        the optional label is a small eyebrow above it
  *   ![caption](/photo.webp)                      photo, full width
  *   ![caption](/chart.webp "figure")             chart on white, up to 760px wide
  *   ![caption](/diagram.webp "wide")             chart on white, full width
@@ -54,6 +56,7 @@ export type Block =
   | { kind: 'steps'; items: { title: string; lead?: string; text: string }[] }
   | { kind: 'math'; html: string }
   | { kind: 'quote'; text: string }
+  | { kind: 'question'; text: string; label?: string }
   | { kind: 'lead'; blocks: Block[]; figure?: { src: string; alt: string } }
   | { kind: 'details'; title: string; blocks: Block[] }
   | { kind: 'demo'; name: string; fields: Record<string, string> }
@@ -172,6 +175,14 @@ export function parseMarkdown(src: string): Block[] {
     const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"(figure|wide)")?\)$/)
     if (img) { blocks.push({ kind: 'image', alt: img[1], src: img[2], variant: (img[3] as 'figure' | 'wide') ?? 'photo' }); i++; continue }
 
+    if (line.startsWith('?>')) {
+      const body: string[] = []
+      while (i < lines.length && lines[i].startsWith('?>')) body.push(lines[i++].replace(/^\?>\s?/, ''))
+      const q = body.join(' ').trim().match(/^(?:\[([^\]]+)\]\s*)?(.*)$/)!
+      blocks.push({ kind: 'question', text: q[2], label: q[1] })
+      continue
+    }
+
     if (line.startsWith('>')) {
       const body: string[] = []
       while (i < lines.length && lines[i].startsWith('>')) body.push(lines[i++].replace(/^>\s?/, ''))
@@ -194,7 +205,7 @@ export function parseMarkdown(src: string): Block[] {
     }
 
     const para: string[] = []
-    while (i < lines.length && lines[i].trim() && !/^(#{1,2}\s|>|!\[|:::|@@MATHBLOCK@@|\s*[-*]\s|\s*\d+\.\s|-{3,}$)/.test(lines[i])) {
+    while (i < lines.length && lines[i].trim() && !/^(#{1,2}\s|>|\?>|!\[|:::|@@MATHBLOCK@@|\s*[-*]\s|\s*\d+\.\s|-{3,}$)/.test(lines[i])) {
       para.push(lines[i++].trim())
     }
     blocks.push({ kind: 'paragraph', text: para.join(' ') })
@@ -601,6 +612,21 @@ export function MarkdownBody({ blocks, onImageClick }: {
               <div key={i} className="mjx-block mt-5 mb-1 overflow-x-auto overflow-y-hidden py-2 text-center
                                       text-body text-[15px] sm:text-[17px]"
                    dangerouslySetInnerHTML={{ __html: b.html }} />
+            )
+          case 'question':
+            // A question the text turns on: not a heading and not bold body text, so it gets its own
+            // voice (serif italic at regular weight) and a thin accent line, with room around it.
+            return (
+              <aside key={i} className="my-9 sm:my-11 pl-5 sm:pl-7 border-l-2 border-[#0071E3] dark:border-[#2997FF] break-inside-avoid">
+                {b.label && (
+                  <p className="mb-2 text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] !text-left text-[#0071E3] dark:text-[#2997FF]">{b.label}</p>
+                )}
+                <p className="font-['Source_Serif_4',Georgia,'Times_New_Roman',serif] italic font-normal text-[20px] sm:text-[24px] leading-[1.45]
+                              !text-left [text-wrap:pretty] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  {/* typographic apostrophes (outside maths markers), which the serif draws properly */}
+                  {renderInline(b.text.split(/(@@MATH@@[^@]+@@)/).map((s, j) => j % 2 ? s : s.replace(/(\w)'(\w)/g, '$1\u2019$2')).join(''))}
+                </p>
+              </aside>
             )
           case 'quote':
             return (

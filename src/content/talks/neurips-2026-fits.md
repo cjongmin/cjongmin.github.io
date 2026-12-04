@@ -6,7 +6,7 @@ While studying spiking neural networks (SNNs), I found myself wondering about so
 
 To explore this idea, I wanted to first understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics, we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
 
-**What if each neuron could learn which frequencies to respond to and when those responses should contribute to its membrane voltage?**
+?> What if each neuron could learn which frequencies to respond to and when those responses should contribute to its membrane voltage?
 
 This was the starting point for FiTS. We explore interpretable neuronal diversity through two complementary mechanisms: Frequency Selectivity (FS) and Temporal Shaping (TS).
 :::
@@ -31,7 +31,7 @@ Here, $V(t)$ is the membrane voltage, $I(t)$ is the input current, and $\tau_m$ 
 
 A spiking neuron thus processes information not only through its synaptic weights but also through its own intrinsic dynamics. Even with the same input, neurons with different dynamical parameters can produce different responses.
 
-**How, then, can we understand what these parameters actually do to a neuron's response?**
+?> How, then, can we understand what these parameters actually do to a neuron's response?
 
 ## A little signal processing: magnitude, phase, and group delay
 
@@ -87,13 +87,13 @@ Here, $a(t)$ is the adaptation current, $\tau_a$ is the adaptation time constant
 The membrane voltage drives the adaptation current, which in turn provides negative feedback to the membrane voltage. Under appropriate parameter settings, this interaction can shift the peak of the magnitude response away from 0 Hz, enabling frequency-selective behavior.
 
 :::lif-contrast-demo
-Title: Diversity in parameters vs. diversity in responses
+Title: Beyond parameter diversity: a different kind of response
 Note: Continuous-time subthreshold magnitude responses, each normalized to its own maximum, without spikes or resets. Left: $\tau_m\in\{5,10,20,40\}\,\mathrm{ms}$. Right: $\mu=2\pi\cdot 4\,\mathrm{s}^{-1}$ and $\rho=2\pi\cdot 3\,\mathrm{s}^{-1}$, with the adaptation strength $\eta\gamma$ for each preferred frequency computed from the closed-form inverse in FiTS (Theorem 1). A theoretical illustration, not learned values.
 :::
 
 This brings us back to our original question about neuronal diversity.
 
-**Rather than learning the underlying adaptation parameters and examining the resulting frequency response afterward, could we let each neuron directly learn its preferred frequency?**
+?> Rather than learning the underlying adaptation parameters and examining the resulting frequency response afterward, could we let each neuron directly learn its preferred frequency?
 
 This is the motivation behind Frequency Selectivity (FS).
 

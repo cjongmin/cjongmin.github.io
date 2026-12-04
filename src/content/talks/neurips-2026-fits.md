@@ -4,7 +4,7 @@ Subtitle: From neuronal diversity to interpretable temporal computation
 
 One thing that struck me while studying spiking neural networks (SNNs) was how similarly neurons within a layer were parameterized. Although neurons within a layer learn different synaptic weights, the parameters governing their intrinsic dynamics are often shared. What if we introduced diversity not only in the connections between neurons, but also in how individual neurons process information over time?
 
-To explore this idea, I wanted to first understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics (its behavior before spike generation), we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
+To explore this idea, I first wanted to understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics (its behavior before spike generation), we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
 
 What if each neuron could learn ==which frequencies to respond to== and ==when those responses should contribute== to its membrane voltage?
 
@@ -31,28 +31,7 @@ Here, $V(t)$ is the membrane voltage, $I(t)$ is the input current, and $\tau_m$ 
 
 A spiking neuron thus processes information not only through its synaptic weights but also through its own intrinsic dynamics. Even with the same input, neurons with different dynamical parameters can produce different responses.
 
-How do these parameters ==shape a neuron's response==?
-
-## A little signal processing: magnitude, phase, and group delay
-
-A Fourier transform lets us view a time-varying signal as a combination of different frequency components. A Laplace transform allows us to express linear differential equations like the one above through a transfer function and study how the system responds to each frequency component.
-
-For a stable linear system, its frequency response can be written as
-
-$$
-H(j\Omega)=|H(j\Omega)|\,e^{j\phi(\Omega)}.
-$$
-
-:::signal-views-demo
-Magnitude: $|H(j\Omega)|$ | How strongly does the system respond to each frequency component?
-Phase: $\phi(\Omega)$ | How does the phase of each frequency component change?
-Group delay: $\tau_g(\Omega)=-d\phi(\Omega)/d\Omega$ | How much is the envelope of a narrowband signal around a given frequency shifted in time?
-Note: Idealized signals that show how the three notions differ, not a neuron's actual response.
-:::
-
-For a spiking neuron, both response strength and timing matter. When frequency components contribute to the membrane voltage can change when—or whether—the voltage crosses its spiking threshold.
-
-These are the two perspectives behind FiTS: magnitude response motivates Frequency Selectivity (FS), while phase response and group delay motivate Temporal Shaping (TS).
+To understand how these parameters shape a neuron's response, we can examine its subthreshold dynamics in the frequency domain, looking at both its magnitude and phase responses.
 
 # Motivation — Beyond Low-Pass Filtering: Learning from Biological Neurons
 
@@ -136,9 +115,17 @@ Note: Each curve is normalized by its own peak. This illustration shows continuo
 
 ## Temporal Shaping (TS)
 
-Choosing a frequency is only part of the problem. As noted in the Background, it also matters **when** a response arrives, not only how strong it is.
+Choosing which frequency to emphasize is only part of the problem. For a spiking neuron, it also matters **when** different frequency components contribute to its membrane voltage: the same response strength can lead to different spikes, or to none, depending on how those components line up in time.
 
-Once the FS parameters are set, their associated phase and group-delay responses are determined too. To give a neuron more control over its timing, TS combines an **all-pass filter cascade** with **$\lambda$-mixing**.
+We can describe this timing through the phase response $\phi(\Omega)=\angle H(j\Omega)$ and its derivative with respect to frequency, known as the group delay:
+
+$$
+\tau_g(\Omega)=-\frac{d\phi(\Omega)}{d\Omega}.
+$$
+
+Roughly, the group delay tells us how much the envelope of a signal around a given frequency is shifted in time.
+
+Once the FS parameters are set, the corresponding phase and group-delay responses are determined as well. To give each neuron additional control over its timing, TS combines an **all-pass filter cascade** with **$\lambda$-mixing**.
 
 An individual all-pass stage changes phase while preserving magnitude:
 

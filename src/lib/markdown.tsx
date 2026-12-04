@@ -1,7 +1,6 @@
 import { Fragment, ReactNode } from 'react'
 import FitsFrequencyDemo from '../components/FitsFrequencyDemo'
 import LifContrastFigure from '../components/LifContrastFigure'
-import SignalViewsFigure from '../components/SignalViewsFigure'
 import { Brain, CalendarDays, CalendarPlus, ChevronRight, Clock, Info, Landmark, MapPin, Presentation, Users } from 'lucide-react'
 
 /**
@@ -38,10 +37,7 @@ import { Brain, CalendarDays, CalendarPlus, ChevronRight, Clock, Info, Landmark,
  *   :::fits-frequency-demo Title: … / Description: … / Note: … → the FiTS frequency-response demo
  *                          (src/components/FitsFrequencyDemo.tsx)
  *   :::lif-contrast-demo   Title: … / Heading: … / Note: … → standard vs adaptive LIF response families
- *                          (src/components/LifContrastFigure.tsx)
- *   :::signal-views-demo   Magnitude: $…$ | question / Phase: … / Group delay: … / Note: …
- *                          → three small cards with idealized input/response signals
- *                          (src/components/SignalViewsFigure.tsx); other *-demo names render nothing
+ *                          (src/components/LifContrastFigure.tsx); other *-demo names render nothing
  *
  * Parsing produces plain data, so the same headings feed the table of contents.
  */
@@ -475,12 +471,6 @@ export function MarkdownBody({ blocks, onImageClick }: {
               return <LifContrastFigure key={i} title={b.fields.title && renderInline(b.fields.title)}
                                         heading={b.fields.heading && renderInline(b.fields.heading)}
                                         note={b.fields.note && renderInline(b.fields.note)} />
-            if (b.name === 'signal-views-demo')
-              return <SignalViewsFigure key={i} note={b.fields.note && renderInline(b.fields.note)}
-                       views={(['magnitude', 'phase', 'group delay'] as const).map(kind => {
-                         const [symbol, question] = (b.fields[kind] ?? '').split(/\s*\|\s*/)
-                         return { kind, symbol: renderInline(symbol ?? ''), question: renderInline(question ?? '') }
-                       })} />
             return null
           case 'details':
             return (

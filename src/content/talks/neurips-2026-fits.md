@@ -4,7 +4,7 @@ Subtitle: From neuronal diversity to interpretable temporal computation
 
 While studying spiking neural networks (SNNs), I found myself wondering about something. Although neurons within a layer learn different synaptic weights, the parameters governing their intrinsic dynamics are often shared. What if we introduced diversity not only in the connections between neurons, but also in how individual neurons process information over time?
 
-To explore this idea, I wanted to first understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics, we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
+To explore this idea, I wanted to first understand how a neuron responds to its input. This brought me back to what I had learned in Signals and Systems. By applying the Laplace transform to the differential equations governing a neuron's subthreshold dynamics (its behavior before spike generation), we can examine its response from two perspectives: magnitude and phase. The former tells us how strongly the neuron responds to different frequency components, while the latter provides insight into the timing of those responses.
 
 ?> What if each neuron could learn which frequencies to respond to and when those responses should contribute to its membrane voltage?
 
@@ -136,7 +136,7 @@ Note: Each curve is normalized by its own peak. This illustration shows continuo
 
 ## Temporal Shaping (TS)
 
-Choosing a frequency is only part of the problem. **When** frequency components contribute to the membrane voltage can also change when—or whether—the voltage crosses its spiking threshold.
+Choosing a frequency is only part of the problem. As noted in the Background, it also matters **when** a response arrives, not only how strong it is.
 
 Once the FS parameters are set, their associated phase and group-delay responses are determined too. To give a neuron more control over its timing, TS combines an **all-pass filter cascade** with **$\lambda$-mixing**.
 
@@ -155,6 +155,8 @@ $$
 ![The TS module: a cascade of all-pass stages with $\lambda$-mixing of intermediate outputs.](/publications/fits-figure1-ts-module.webp "wide")
 
 A cascade of stable first-order all-pass stages contributes positive group delay. With $\lambda$-mixing, however, **both positive and negative group-delay shifts relative to the FS-only response** become possible.
+
+> Two technical notes. Although each all-pass stage preserves magnitude, the subsequent mixing operation can also modify the magnitude response. And a negative group-delay shift does not imply noncausal access to future inputs.
 
 FS and TS thus give each neuron complementary controls over **frequency preference and temporal response**, without adding recurrence or delays at the *network level*.
 

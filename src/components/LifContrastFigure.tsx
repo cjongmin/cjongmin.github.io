@@ -74,8 +74,8 @@ function ResponsePlot({ curves, labelEnds, summary, readout }: {
   const { width: W, font } = size
   const k = font / 13
   const tick = 12 * k
-  const padL = 34 * k, padR = (labelEnds ? 42 : 10) * k, padT = 24 * k, padB = 38 * k   // same top in both panels, so their grids line up
-  const H = Math.round(Math.min(Math.max(W * 0.66, 190 * k), 260 * k))
+  const padL = 50 * k, padR = (labelEnds ? 42 : 10) * k, padT = 24 * k, padB = 38 * k   // same top in both panels, so their grids line up
+  const H = Math.round(Math.min(Math.max(W * 0.6, 200 * k), 250 * k))
   const x = (f: number) => padL + (W - padL - padR) * f / MAX_HZ
   const y = (v: number) => padT + (H - padT - padB) * (1 - v)
   const samples = (c: Curve) => [...Array.from({ length: 241 }, (_, i) => MAX_HZ * i / 240), c.peak].sort((a, b) => a - b)
@@ -102,11 +102,12 @@ function ResponsePlot({ curves, labelEnds, summary, readout }: {
           <text key={f} x={x(f)} y={H - padB + 17 * k} textAnchor="middle" fontSize={tick} className="fill-current text-secondary tabular-nums">{f}</text>
         ))}
         <text x={(padL + W - padR) / 2} y={H - 4 * k} textAnchor="middle" fontSize={tick} className="fill-current text-secondary">Frequency (Hz)</text>
+        <text transform={`translate(${11 * k} ${(y(0) + y(1)) / 2}) rotate(-90)`} textAnchor="middle" fontSize={tick} className="fill-current text-secondary">Normalized magnitude</text>
 
         {curves.map(c => {
           const dim = hover && hover.curve !== c
           return (
-            <g key={c.key} className={`transition-opacity duration-150 ${dim ? 'opacity-30' : ''}`}>
+            <g key={c.key} className={`transition-opacity duration-150 ${dim ? 'opacity-50' : ''}`}>
               <path d={path(c)} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className={c.stroke} />
               {labelEnds ? (
                 <text x={W - padR + 6 * k} y={y(c.fn(MAX_HZ)) + 4 * k} fontSize={tick} className={`${c.fill} font-medium tabular-nums`}>{c.label}</text>
@@ -133,7 +134,7 @@ function ResponsePlot({ curves, labelEnds, summary, readout }: {
               onPointerDown={e => pick(e.clientX, e.clientY, (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect())}
               onPointerLeave={() => setHover(null)} />
       </svg>
-      <p className="mt-1 min-h-[1.5em] text-[12.5px] sm:text-[13px] text-secondary tabular-nums" aria-live="polite">
+      <p className="mt-1 min-h-[1.5em] text-[12.5px] sm:text-[13px] text-secondary tabular-nums" style={{ paddingLeft: padL }} aria-live="polite">
         {hover ? readout(hover.curve, hover.hz) : summary}
       </p>
     </div>
@@ -144,43 +145,45 @@ function Panel({ name, line, children }: { name: string; line: string; children:
   return (
     <div className="min-w-0">
       <p className="text-[15px] sm:text-[16px] font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">{name}</p>
+      {/* one short line each, so both plots start at the same height */}
       <p className="mt-0.5 mb-3 text-[13px] sm:text-[14px] leading-snug text-secondary">{line}</p>
       {children}
     </div>
   )
 }
 
-export default function LifContrastFigure({ title, note }: { title?: ReactNode; note?: ReactNode }) {
+export default function LifContrastFigure({ title, heading, note }: { title?: ReactNode; heading?: ReactNode; note?: ReactNode }) {
   const id = useId()
+  const arrow = 'shrink-0 w-9 h-9 rounded-full flex items-center justify-center bg-[#208d6d]/[0.1] text-[#1a7a5d] dark:bg-[#36a984]/[0.16] dark:text-[#36a984]'
   return (
-    <figure aria-labelledby={title ? `${id}-title` : undefined}
+    <figure aria-labelledby={heading ? `${id}-title` : undefined}
             className="mt-8 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-neutral-50/70 dark:bg-white/[0.03]
                        px-4 py-5 sm:px-6 sm:py-6 break-inside-avoid">
-      {title && <p id={`${id}-title`} className="mb-4 text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary">{title}</p>}
-      <div className="grid gap-5 md:gap-4 md:grid-cols-[minmax(0,1fr)_8.5em_minmax(0,1fr)] md:items-start">
-        <Panel name="Standard LIF" line="Different time constants, but always a low-pass response.">
+      {title && <p className="text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary">{title}</p>}
+      {heading && <p id={`${id}-title`} className="mt-2 text-[16px] sm:text-[18px] font-semibold tracking-tight leading-snug text-[#1D1D1F] dark:text-[#F5F5F7]">{heading}</p>}
+      {/* the two plots share the row; between them only an arrow, so each plot gets the width */}
+      <div className="mt-5 grid gap-4 md:gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start">
+        <Panel name="Standard LIF" line="Varying membrane time constants">
           <ResponsePlot curves={LIF_CURVES} labelEnds
-                        summary="Membrane time constants of 5–40 ms: every curve peaks at 0 Hz."
+                        summary="Every curve peaks at 0 Hz."
                         readout={(c, hz) => `${c.label}: ${c.fn(hz).toFixed(2)} at ${fmtHz(hz)} · peak at 0 Hz`} />
         </Panel>
-        <div className="flex md:flex-col items-center gap-3 md:gap-2 md:text-center px-1 md:self-center">
-          <span className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center bg-[#208d6d]/[0.1] text-[#1a7a5d] dark:bg-[#36a984]/[0.16] dark:text-[#36a984]">
-            <ArrowDown size={18} className="md:hidden" aria-hidden />
-            <ArrowRight size={18} className="hidden md:block" aria-hidden />
-          </span>
-          <p className="text-[12.5px] sm:text-[13px] leading-snug text-secondary">
-            <span className="block font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Voltage-dependent adaptation</span>
-            Voltage drives adaptation, which feeds back into the membrane voltage.
-          </p>
-        </div>
-        <Panel name="Adaptive LIF" line="Richer dynamics allow a nonzero peak frequency.">
+        <span aria-hidden className={`${arrow} justify-self-center md:self-center`}>
+          <ArrowDown size={18} className="md:hidden" />
+          <ArrowRight size={18} className="hidden md:block" />
+        </span>
+        <Panel name="Adaptive LIF" line="Varying preferred frequencies">
           <ResponsePlot curves={ADAPTIVE_CURVES} labelEnds={false}
-                        summary="Preferred frequencies of 4–22 Hz: each curve peaks at its own frequency."
+                        summary="Each curve can peak at a different frequency."
                         readout={(c, hz) => `Preferred ${c.label}: ${c.fn(hz).toFixed(2)} at ${fmtHz(hz)}`} />
         </Panel>
       </div>
+      <p className="mt-4 text-[13px] sm:text-[14px] leading-relaxed text-secondary">
+        <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Voltage-dependent adaptation.</span>{' '}
+        Membrane voltage drives adaptation, which in turn feeds back into the membrane voltage.
+      </p>
       {note && (
-        <figcaption className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] text-[12.5px] sm:text-[13.5px] leading-relaxed text-secondary">
+        <figcaption className="mt-3 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] text-[12.5px] sm:text-[13.5px] leading-relaxed text-secondary">
           {note}
         </figcaption>
       )}

@@ -165,10 +165,10 @@ FiTS has been accepted to **NeurIPS 2026 as a Spotlight paper**. I'll be present
 
 :::event
 Date: Dec 10, 2026
-Title: NeurIPS 2026 · Poster Session 6
+Title: NeurIPS 2026 · Poster Session
 Detail: Spotlight paper, presented at the poster session
-Time: Thu 17:00, Sydney time (AEDT, UTC+11)
-Place: Hall 1-4, Sydney, Australia
+Time: Thu 10:00–13:00, Sydney time (AEDT, UTC+11)
+Place: Hall 1-4, Poster #S4913 · Sydney, Australia
 Calendar: /talks/fits/neurips-2026-fits-poster.ics
 :::
 

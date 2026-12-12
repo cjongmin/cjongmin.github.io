@@ -1,6 +1,29 @@
 [
   {
     "album": {
+      "slug": "sydney",
+      "title": "Sydney",
+      "tone": "butter",
+      "context": "NeurIPS 2026",
+      "date": "Dec 6–9, 2026 (AoE)"
+    },
+    "photo": {
+      "id": "img-2292",
+      "width": 3984,
+      "height": 2241,
+      "widths": [
+        640,
+        1280,
+        2200
+      ],
+      "color": "#7e9493",
+      "alt": "The Sydney Opera House at sunset, with a ferry crossing the harbour.",
+      "caption": "The Sydney Opera House at sunset, with a ferry crossing the harbour.",
+      "date": "Dec 7, 2026 (AoE)"
+    }
+  },
+  {
+    "album": {
       "slug": "budapest",
       "title": "Budapest",
       "tone": "coral",
@@ -42,28 +65,6 @@
       "color": "#81655a",
       "alt": "A red balcony full of flowers above a shuttered corner shop.",
       "date": "May 4, 2026 (AoE)"
-    }
-  },
-  {
-    "album": {
-      "slug": "hawaii",
-      "title": "Hawaii",
-      "tone": "periwinkle",
-      "context": "ICCV 2025",
-      "date": "Oct 18–21, 2025 (AoE)"
-    },
-    "photo": {
-      "id": "img-4523",
-      "width": 3024,
-      "height": 4032,
-      "widths": [
-        480,
-        960,
-        1650
-      ],
-      "color": "#68693c",
-      "alt": "People on a beach beyond a green lawn, framed by large banyan trees in low sun.",
-      "date": "Oct 21, 2025 (AoE)"
     }
   }
 ]

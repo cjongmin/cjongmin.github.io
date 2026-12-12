@@ -1,0 +1,31 @@
+{
+  "title": "Sydney",
+  "tone": "butter",
+  "context": "NeurIPS 2026",
+  "cover": "IMG_2292.jpg",
+  "link": { "label": "Read the NeurIPS 2026 notes", "href": "/talks/2/" },
+  "photos": [
+    { "file": "IMG_2292.jpg", "caption": "The Sydney Opera House at sunset, with a ferry crossing the harbour." },
+    { "file": "IMG_1817.JPG", "alt": "Two plates of grilled chicken with red sauce on a terrazzo table." },
+    { "file": "IMG_1841.JPG", "alt": "An Alcohol-Free Zone sign in front of a cream-coloured building with arched windows." },
+    { "file": "IMG_1870.JPG", "alt": "A koala climbing a tree trunk." },
+    { "file": "IMG_1910.JPG", "alt": "Close-up of a cassowary with a tall casque and a bright blue neck." },
+    { "file": "IMG_1913.JPG", "alt": "Two dingoes asleep side by side in the sun." },
+    { "file": "IMG_1947.JPG", "alt": "A rainbow lorikeet feeding on a cluster of red and orange flowers." },
+    { "file": "IMG_1950.JPG", "alt": "A rust-coloured bird of prey with a hooked beak, seen from the side." },
+    { "file": "IMG_1996.JPG", "alt": "A kangaroo eating from an outstretched hand." },
+    { "file": "IMG_2025.JPG", "alt": "A pale young goat with long ears looking at the camera." },
+    { "file": "IMG_2126.JPG", "alt": "The spiralling fronds of a tree fern, seen from above." },
+    { "file": "IMG_2130.JPG", "alt": "A pink thistle flower among green leaves and grass." },
+    { "file": "IMG_2139.JPG", "alt": "Three sulphur-crested cockatoos on a sunlit pavement." },
+    { "file": "IMG_2166.JPG", "alt": "A baked dish covered in browned cheese, in a white oval dish." },
+    { "file": "IMG_2187.JPG", "alt": "A sign reading Dogs must be on a lead at all times, beside a lake under a blue sky." },
+    { "file": "IMG_2236.JPG", "alt": "Grilled chicken with fries, pickles and a lemon wedge on a wooden table." },
+    { "file": "IMG_2261.JPG", "alt": "The Sydney Harbour Bridge across the water, with a crowd on the waterfront below." },
+    { "file": "IMG_2415.jpg", "alt": "A wide sandy beach curving below a headland of houses, with people on the sand and the grass." },
+    { "file": "IMG_2580.png", "caption": "With my poster at NeurIPS 2026.", "position": "right center" },
+    { "file": "IMG_2564.JPG", "alt": "A salad topped with grilled chicken beside a bottle of Tooheys New beer." },
+    { "file": "IMG_2570.JPG", "alt": "Two sizzling platters of grilled beef and red peppers on a wooden table." },
+    { "file": "IMG_2582 2.JPG", "alt": "A purple NeurIPS 2026 Spotlight card on a white sheet." }
+  ]
+}

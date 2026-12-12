@@ -1,6 +1,309 @@
 {
   "albums": [
     {
+      "slug": "sydney",
+      "title": "Sydney",
+      "tone": "butter",
+      "context": "NeurIPS 2026",
+      "date": "Dec 6–9, 2026 (AoE)",
+      "link": {
+        "label": "Read the NeurIPS 2026 notes",
+        "href": "/talks/2/"
+      },
+      "cover": "img-2292",
+      "photos": [
+        {
+          "id": "img-2292",
+          "width": 3984,
+          "height": 2241,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#7e9493",
+          "alt": "The Sydney Opera House at sunset, with a ferry crossing the harbour.",
+          "caption": "The Sydney Opera House at sunset, with a ferry crossing the harbour.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1817",
+          "width": 3921,
+          "height": 2941,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#ae9079",
+          "alt": "Two plates of grilled chicken with red sauce on a terrazzo table.",
+          "date": "Dec 6, 2026 (AoE)"
+        },
+        {
+          "id": "img-1841",
+          "width": 2953,
+          "height": 3938,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#9f9485",
+          "alt": "An Alcohol-Free Zone sign in front of a cream-coloured building with arched windows.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1870",
+          "width": 2610,
+          "height": 3480,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#a4a4a5",
+          "alt": "A koala climbing a tree trunk.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1910",
+          "width": 4284,
+          "height": 5712,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#72745b",
+          "alt": "Close-up of a cassowary with a tall casque and a bright blue neck.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1913",
+          "width": 3024,
+          "height": 2268,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#8b7b70",
+          "alt": "Two dingoes asleep side by side in the sun.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1947",
+          "width": 2517,
+          "height": 3356,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#796035",
+          "alt": "A rainbow lorikeet feeding on a cluster of red and orange flowers.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1950",
+          "width": 3024,
+          "height": 4032,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#976841",
+          "alt": "A rust-coloured bird of prey with a hooked beak, seen from the side.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-1996",
+          "width": 4032,
+          "height": 2268,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#9f8163",
+          "alt": "A kangaroo eating from an outstretched hand.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2025",
+          "width": 2237,
+          "height": 3976,
+          "widths": [
+            360,
+            720,
+            1238
+          ],
+          "color": "#a7a197",
+          "alt": "A pale young goat with long ears looking at the camera.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2126",
+          "width": 5240,
+          "height": 2948,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#6d7f1c",
+          "alt": "The spiralling fronds of a tree fern, seen from above.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2130",
+          "width": 2771,
+          "height": 2078,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#8e915a",
+          "alt": "A pink thistle flower among green leaves and grass.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2139",
+          "width": 3292,
+          "height": 4390,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#949288",
+          "alt": "Three sulphur-crested cockatoos on a sunlit pavement.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2166",
+          "width": 3646,
+          "height": 2734,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#b97f53",
+          "alt": "A baked dish covered in browned cheese, in a white oval dish.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2187",
+          "width": 4235,
+          "height": 5647,
+          "widths": [
+            480,
+            960,
+            1650
+          ],
+          "color": "#7f968a",
+          "alt": "A sign reading Dogs must be on a lead at all times, beside a lake under a blue sky.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2236",
+          "width": 4032,
+          "height": 3024,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#a37e66",
+          "alt": "Grilled chicken with fries, pickles and a lemon wedge on a wooden table.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2261",
+          "width": 5712,
+          "height": 3213,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#66829d",
+          "alt": "The Sydney Harbour Bridge across the water, with a crowd on the waterfront below.",
+          "date": "Dec 7, 2026 (AoE)"
+        },
+        {
+          "id": "img-2415",
+          "width": 5712,
+          "height": 3213,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#6b7f8d",
+          "alt": "A wide sandy beach curving below a headland of houses, with people on the sand and the grass.",
+          "date": "Dec 8, 2026 (AoE)"
+        },
+        {
+          "id": "img-2580",
+          "width": 4283,
+          "height": 3319,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#aeaaa5",
+          "alt": "With my poster at NeurIPS 2026.",
+          "caption": "With my poster at NeurIPS 2026.",
+          "position": "right center",
+          "date": "Dec 9, 2026 (AoE)"
+        },
+        {
+          "id": "img-2564",
+          "width": 4032,
+          "height": 3024,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#a9895d",
+          "alt": "A salad topped with grilled chicken beside a bottle of Tooheys New beer.",
+          "date": "Dec 9, 2026 (AoE)"
+        },
+        {
+          "id": "img-2570",
+          "width": 3725,
+          "height": 2794,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#b07d4d",
+          "alt": "Two sizzling platters of grilled beef and red peppers on a wooden table.",
+          "date": "Dec 9, 2026 (AoE)"
+        },
+        {
+          "id": "img-2582-2",
+          "width": 3181,
+          "height": 2386,
+          "widths": [
+            640,
+            1280,
+            2200
+          ],
+          "color": "#d2c9cf",
+          "alt": "A purple NeurIPS 2026 Spotlight card on a white sheet.",
+          "date": "Dec 9, 2026 (AoE)"
+        }
+      ]
+    },
+    {
       "slug": "budapest",
       "title": "Budapest",
       "tone": "coral",

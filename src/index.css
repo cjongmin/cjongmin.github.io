@@ -307,6 +307,23 @@ svg.lucide[width="20"] { width: 20px; height: 20px; }
       mask-image: linear-gradient(to right, transparent 55%, black 82%);
     }
   }
+
+  /* A card with its text on the left (textSide in talks.json). From sm up the sharp photo takes the
+     right part of the card and fades out on its left edge, over a blurred copy that fills the card. */
+  .talk-backdrop {
+    display: none;
+  }
+  @screen sm {
+    .talk-backdrop {
+      display: block;
+      top: -64px; left: -64px; width: calc(100% + 128px); height: calc(100% + 128px);
+      filter: blur(26px);
+    }
+    .talk-photo-right {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 13%);
+      mask-image: linear-gradient(to right, transparent 0%, black 13%);
+    }
+  }
 }
 
 /* The heart under a gallery photo pops a little on each like (src/components/PhotoLikes.tsx) */

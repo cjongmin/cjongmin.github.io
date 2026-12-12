@@ -42,6 +42,19 @@ function coverSrcSet(src: string): string | undefined {
 // a 16:9 photo, so it is drawn about 2.2 times the card width.
 const COVER_SIZES = '(min-width: 2100px) 50vw, (min-width: 1164px) 1036px, (min-width: 640px) calc(100vw - 4rem), 222vw'
 
+// The photo and the blurred copies of it that carry the text (see .talk-blur in index.css).
+// Text on the right (the default): the photo fills the card and blurs toward the right.
+const LAYERS = ['talk-photo absolute inset-0 w-full h-full object-cover', 'talk-blur talk-blur-soft', 'talk-blur talk-blur-strong']
+// Text on the left (textSide in talks.json), for a photo whose subject must stay clear of the text:
+// from sm up the photo is fitted, whole, into the right part of the card and melts on its left into
+// a blurred copy of itself that fills the rest. Phones keep the full-card photo and its bottom blur.
+const LAYERS_TEXT_LEFT = [
+  'talk-blur talk-backdrop',
+  'talk-photo talk-photo-right absolute inset-y-0 right-0 w-full sm:w-[60%] h-full object-cover',
+  'talk-blur talk-blur-soft sm:hidden',
+  'talk-blur talk-blur-strong sm:hidden',
+]
+
 // Pills sit on a dark overlay, so they are white-on-dark here.
 const PILL = 'text-[13px] font-semibold px-2 py-[3px] rounded-md leading-none'
 
@@ -195,14 +208,14 @@ export default function Talks() {
                       progressive blur toward the text side made of blurred copies of it (see index.css) */}
                   {(t.cover ?? t.image) && (
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]">
-                      {['absolute inset-0 w-full h-full object-cover', 'talk-blur talk-blur-soft', 'talk-blur talk-blur-strong'].map((cls, k) => (
+                      {(t.textSide === 'left' ? LAYERS_TEXT_LEFT : LAYERS).map((cls, k) => (
                         <img
                           key={k}
                           src={t.cover ?? t.image}
                           srcSet={coverSrcSet(t.cover ?? t.image!)}
                           sizes={COVER_SIZES}
                           alt=""
-                          aria-hidden={k > 0 || undefined}
+                          aria-hidden={!cls.includes('talk-photo') || undefined}
                           loading="lazy"
                           decoding="async"
                           style={t.coverPosition ? { objectPosition: t.coverPosition } : undefined}
@@ -215,20 +228,19 @@ export default function Talks() {
                   {/*
                     Light translucent darkening so white text reads over any photo.
                     Phone: bottom gradient across the full width.
-                    Desktop: right-hand panel fading in from the left.
+                    Desktop: a panel on the text's side (right, or left with textSide), fading toward the photo.
                   */}
                   <div
-                    className="absolute inset-0
-                               bg-gradient-to-t from-black/80 via-black/45 via-50% to-black/0
-                               sm:left-auto sm:w-[60%]
-                               sm:bg-gradient-to-r sm:from-black/0 sm:via-black/45 sm:via-30% sm:to-black/60"
+                    className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 via-50% to-black/0
+                                ${t.textSide === 'left'
+                                  ? 'sm:right-auto sm:w-[58%] sm:bg-gradient-to-l sm:from-[#0a0f1c]/0 sm:via-[#0a0f1c]/60 sm:via-[26%] sm:to-[#0a0f1c]/80'
+                                  : 'sm:left-auto sm:w-[60%] sm:bg-gradient-to-r sm:from-black/0 sm:via-black/45 sm:via-30% sm:to-black/60'}`}
                   />
 
                   {/* Text lives inside the dark area only */}
                   <div
-                    className="absolute inset-0 flex flex-col justify-end p-6
-                               sm:left-auto sm:w-[45%] sm:justify-center sm:p-8 sm:pr-10
-                               text-white"
+                    className={`absolute inset-0 flex flex-col justify-end p-6 sm:w-[45%] sm:justify-center sm:p-8 text-white
+                                ${t.textSide === 'left' ? 'sm:right-auto sm:pl-10' : 'sm:left-auto sm:pr-10'}`}
                   >
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className={`${PILL} bg-white text-[#1D1D1F]`}>{t.event}</span>

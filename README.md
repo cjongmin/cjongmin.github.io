@@ -63,7 +63,9 @@ in the browser, `main.tsx` mounts it as a page. From the home page the same post
 overlay, with the same `/talks/<no>/` in the address bar, and printing that overlay prints only the article. Card images are
 `public/talks/og/<id>.jpg`; regenerate them with `python3 scripts/talk_og.py` (Pillow) after adding
 a talk or changing a title. A new cover (`public/talks/<name>.webp`, 2000px wide) also needs its
-smaller carousel copies: `python3 scripts/responsive_images.py`.
+smaller carousel copies: `python3 scripts/responsive_images.py`. The card's text sits on the right; when the
+cover has a person on its right, set `"textSide": "left"` in `talks.json`: the text moves to the left and
+the whole photo is fitted to its right (the link-preview card follows).
 
 ## Build and deploy
 

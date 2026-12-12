@@ -161,7 +161,7 @@ Beyond accuracy, I find the learned representations particularly interesting. We
 
 # At NeurIPS 2026
 
-FiTS has been accepted to **NeurIPS 2026 as a Spotlight paper**. I'll be presenting it in Sydney this December, and I'd love to discuss what biological neuron dynamics might teach us about designing more interpretable temporal computation.
+FiTS was accepted to **NeurIPS 2026 as a Spotlight paper**, and I presented it at the poster session in Sydney on December 10, 2026. I went hoping to discuss what biological neuron dynamics might teach us about designing more interpretable temporal computation.
 
 :::event
 Date: Dec 10, 2026
@@ -169,9 +169,8 @@ Title: NeurIPS 2026 · Poster Session
 Detail: Spotlight paper, presented at the poster session
 Time: Thu 10:00–13:00, Sydney time (AEDT, UTC+11)
 Place: Hall 1-4, Poster #S4913 · Sydney, Australia
-Calendar: /talks/fits/neurips-2026-fits-poster.ics
 :::
 
-## What I'd like to discuss
+## What I wanted to discuss
 
-We often begin by asking **how neurons should be connected**. Working on FiTS also made me interested in a different question: **what should each neuron learn to compute over time?** I'd love to hear other perspectives on that at the poster session.
+We often begin by asking **how neurons should be connected**. Working on FiTS also made me interested in a different question: **what should each neuron learn to compute over time?** That was what I wanted to talk about at the poster session, and I'd still love to hear other perspectives on it.

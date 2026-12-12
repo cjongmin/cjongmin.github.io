@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import AlbumFolder from './components/AlbumFolder'
 import AlbumViewer from './components/AlbumViewer'
 import GalleryWindow from './components/GalleryWindow'
+import ShareButton from './components/ShareButton'
 import { albumPath, albumTone, countPhotos, dateTitle, GalleryAlbum } from './data/gallery'
 import { albums } from './data/galleryAlbums'
 import { profile } from './data/profile'
@@ -63,7 +64,12 @@ function AlbumList() {
   const wide = albums.length === 1
   const latest = albums[0]
   return (
-    <GalleryWindow up="/#gallery" tone={albumTone(latest)} path={[{ label: 'cjmin.me', href: '/#gallery' }, { label: 'Gallery' }]}>
+    <GalleryWindow
+      up="/#gallery"
+      tone={albumTone(latest)}
+      path={[{ label: 'cjmin.me', href: '/#gallery' }, { label: 'Gallery' }]}
+      actions={<ShareButton path="/gallery/" label="Share the gallery" text="Share" compact />}
+    >
       <WindowHeader title="Gallery" intro="Photos from conferences and trips, one folder at a time.">
         <Fact label="Latest"><a href={albumPath(latest)} className="gal-pill">{latest.title}</a></Fact>
         <Fact label="Photos"><span className="gal-tag">{total}</span></Fact>
@@ -81,6 +87,7 @@ function AlbumPage({ album }: { album: GalleryAlbum }) {
       up="/gallery/"
       tone={albumTone(album)}
       path={[{ label: 'cjmin.me', href: '/#gallery' }, { label: 'Gallery', href: '/gallery/' }, { label: album.title }]}
+      actions={<ShareButton path={albumPath(album)} label={`Share the ${album.title} album`} text="Share" compact />}
     >
       <WindowHeader title={album.title}>
         {album.context && <Fact label="About"><span className="gal-pill">{album.context}</span></Fact>}

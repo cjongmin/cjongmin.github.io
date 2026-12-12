@@ -116,6 +116,8 @@ three photos on the home page. The original photos stay out of git because they 
 [scripts/build_gallery.py](scripts/build_gallery.py) (Pillow, pillow-heif) publishes upright sRGB WebP copies with no
 metadata to `public/gallery/` and writes `src/data/gallery.json` and `gallery-home.json`. Run it after changing an album, then build and deploy.
 
+The gallery, each album and each photo have a share button ([src/components/ShareButton.tsx](src/components/ShareButton.tsx)): the system share sheet on phones, a copied link elsewhere. A photo's link is its album's address with `#<photo id>`.
+
 Each photo in an album has a heart ([src/components/PhotoLikes.tsx](src/components/PhotoLikes.tsx)). Anyone can tap it,
 and every tap counts, up to a daily number per person and photo. The counts are kept by a Cloudflare Worker at
 `cjmin.me/api/likes` that is not in this repository.

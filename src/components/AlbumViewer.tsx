@@ -1,9 +1,10 @@
 import { TouchEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
-import { dateTitle, photoSrcSet, photoUrl, GalleryAlbum } from '../data/gallery'
+import { albumPath, dateTitle, photoSrcSet, photoUrl, GalleryAlbum } from '../data/gallery'
 import Lightbox from './Lightbox'
 import { LikeButton, useAlbumLikes } from './PhotoLikes'
+import ShareButton from './ShareButton'
 
 const STAGE_SIZES = '(min-width: 2100px) 50vw, (min-width: 1164px) 1036px, 100vw'
 const SHEET_FROM = 12       // with this many photos, a contact sheet of all of them follows the large view
@@ -13,7 +14,7 @@ const SLIDE_MS = 4000
  * One album: the chosen photo large and whole (never cropped), a row of thumbnails to pick from,
  * and its caption and number. Arrow keys and swipes move between photos and nothing advances by
  * itself unless the visitor ticks Slideshow. The address names the photo (#id), so a photo can
- * be linked; a click enlarges it.
+ * be linked (the share button beside the heart gives that link); a click enlarges it.
  */
 export default function AlbumViewer({ album }: { album: GalleryAlbum }) {
   const { photos } = album
@@ -135,8 +136,10 @@ export default function AlbumViewer({ album }: { album: GalleryAlbum }) {
             <span title={dateTitle(photo.date)} className={`whitespace-nowrap text-[14px] text-secondary ${photo.caption ? 'ml-2.5' : ''}`}>{photo.date}</span>
           )}
         </p>
-        <div className="shrink-0 flex items-baseline gap-3">
+        <div className="shrink-0 flex items-baseline gap-1.5 sm:gap-2">
           <LikeButton id={photo.id} count={likes.counts[photo.id] ?? 0} liked={likes.liked.has(photo.id)} full={likes.full.has(photo.id)} onTap={likes.tap} />
+          {/* a link to this photo: the album opens on it */}
+          <ShareButton path={`${albumPath(album)}#${photo.id}`} label="Share this photo" className="-my-1 -ml-1" />
           <p aria-live={slideshow ? 'off' : 'polite'} className="text-[14px] leading-5 tabular-nums text-secondary">{index + 1} / {photos.length}</p>
         </div>
       </div>

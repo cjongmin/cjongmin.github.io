@@ -7,12 +7,14 @@ export interface PathPart {
 
 /**
  * The frame of the gallery pages: a desktop window with the path in its title bar. The red
- * light closes it, going up one level; the other two are only there to look right.
+ * light closes it, going up one level; the other two are only there to look right. `actions`
+ * sit at the right end of the title bar (the share button).
  */
-export default function GalleryWindow({ up, path, tone, children }: {
+export default function GalleryWindow({ up, path, tone, actions, children }: {
   up: string
   path: PathPart[]
   tone: string
+  actions?: ReactNode
   children: ReactNode
 }) {
   return (
@@ -35,6 +37,7 @@ export default function GalleryWindow({ up, path, tone, children }: {
             </span>
           ))}
         </nav>
+        {actions && <div className="ml-auto shrink-0 -mr-1.5 flex items-center">{actions}</div>}
       </div>
       {children}
     </div>
